@@ -1,0 +1,2570 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 7:11:24 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMARBENBRAHD7F9"
+  DTS:CreatorName="OMARBENBRAHD7F9\omarbenbrahim"
+  DTS:DTSID="{4F56B96C-58DF-418C-AAC6-7BED9B21E0E1}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{C74E0903-0412-4340-910F-3390DDAFA6FB}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C06BDB5B-4C63-4026-BFF0-7EA0CCA91B32}"
+      DTS:ObjectName="localhost.BI_AGRI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI_AGRI_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{C06BDB5B-4C63-4026-BFF0-7EA0CCA91B32}localhost.BI_AGRI_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EDD9EFF3-5FB3-4901-BE97-64838915285B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLotRecoltes">
+      <DTS:VariableValue
+        DTS:DataType="8">{90E3BB30-BD53-4B72-9012-9B1281AE9256}</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\load fait rendement"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{15DE4811-C165-47F2-BD4C-B89DDF3F078D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load fait rendement"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load fait rendement\col deriv"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="col deriv"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée].Columns[DATE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="DATE"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée].Columns[RY]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="RY"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[RY]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_recolte]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_recolte]"
+                      name="date_recolte"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_DBDATE)([SUBSTRING](#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]},7,4) + "-" + [SUBSTRING](#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]},4,2) + "-" + [SUBSTRING](#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]},1,2))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)(SUBSTRING(DATE,7,4) + "-" + SUBSTRING(DATE,4,2) + "-" + SUBSTRING(DATE,1,2))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="32"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      name="code_station"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,32)"ALENYA"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,32)"ALENYA"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[residus_texte]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="128"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[residus_texte]"
+                      name="residus_texte"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[LOWER]([TRIM]([REPLACENULL](#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[RY]},""))) == "na" ? NULL(DT_WSTR,128) : (DT_WSTR,128)[TRIM](#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[RY]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LOWER(TRIM(REPLACENULL(RY,""))) == "na" ? NULL(DT_WSTR,128) : (DT_WSTR,128)TRIM(RY)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\col deriv.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\cond split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="cond split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\cond split.Outputs[LotValide]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="LotValide"
+                  synchronousInputId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]} == @[User::IdLotRecoltes]</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">id_lot == @[User::IdLotRecoltes]</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\cond split.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\conv data"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              localeId="1033"
+              name="conv data"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données].Columns[UY]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="UY"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UY]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données].Columns[MY]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="MY"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[MY]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données].Columns[residus_texte]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="residus_texte"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[residus_texte]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données].Columns[UNIT_PRICE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="UNIT_PRICE"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UNIT_PRICE]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données].Columns[BENEFITS]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="BENEFITS"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BENEFITS]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_non_commercialisable_kg_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_non_commercialisable_kg_m2]"
+                      name="rendement_non_commercialisable_kg_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_commercialisable_kg_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_commercialisable_kg_m2]"
+                      name="rendement_commercialisable_kg_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[MY]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[residus_kg_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[residus_kg_m2]"
+                      name="residus_kg_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[residus_texte]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[prix_vente_eur_kg]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[prix_vente_eur_kg]"
+                      name="prix_vente_eur_kg"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UNIT_PRICE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[valorisation_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[valorisation_eur_m2]"
+                      name="valorisation_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BENEFITS]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\conv data.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\dest fact rendement"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="dest fact rendement"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dw].[FACT_RENDEMENT]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\dest fact rendement.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[rendement_non_commercialisable_kg_m2]"
+                      cachedDataType="numeric"
+                      cachedName="rendement_non_commercialisable_kg_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[rendement_non_commercialisable_kg_m2]"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_non_commercialisable_kg_m2]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[rendement_commercialisable_kg_m2]"
+                      cachedDataType="numeric"
+                      cachedName="rendement_commercialisable_kg_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[rendement_commercialisable_kg_m2]"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[rendement_commercialisable_kg_m2]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[residus_kg_m2]"
+                      cachedDataType="numeric"
+                      cachedName="residus_kg_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[residus_kg_m2]"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[residus_kg_m2]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[prix_vente_eur_kg]"
+                      cachedDataType="numeric"
+                      cachedName="prix_vente_eur_kg"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[prix_vente_eur_kg]"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[prix_vente_eur_kg]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[valorisation_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="valorisation_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[valorisation_eur_m2]"
+                      lineageId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données].Columns[valorisation_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_temps]"
+                      cachedDataType="i4"
+                      cachedName="id_temps"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      lineageId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_unite_suivi]"
+                      cachedDataType="i4"
+                      cachedName="id_unite_suivi"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      lineageId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_modalite]"
+                      cachedDataType="i4"
+                      cachedName="id_modalite"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_modalite]"
+                      lineageId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance].Columns[id_modalite]" />
+                    <inputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].Columns[id_culture]"
+                      cachedDataType="i4"
+                      cachedName="id_culture"
+                      externalMetadataColumnId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_culture]"
+                      lineageId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      dataType="i4"
+                      name="id_temps" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      dataType="i4"
+                      name="id_unite_suivi" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_modalite]"
+                      dataType="i4"
+                      name="id_modalite" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[id_culture]"
+                      dataType="i4"
+                      name="id_culture" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[rendement_commercialisable_kg_m2]"
+                      dataType="numeric"
+                      name="rendement_commercialisable_kg_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[rendement_non_commercialisable_kg_m2]"
+                      dataType="numeric"
+                      name="rendement_non_commercialisable_kg_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[residus_kg_m2]"
+                      dataType="numeric"
+                      name="residus_kg_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[prix_vente_eur_kg]"
+                      dataType="numeric"
+                      name="prix_vente_eur_kg"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB].ExternalColumns[valorisation_eur_m2]"
+                      dataType="numeric"
+                      name="valorisation_eur_m2"
+                      precision="18"
+                      scale="9" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\dest fact rendement.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\dest fact rendement.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\dest fact rendement.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\dest fact rendement.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\lookup dim culture"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim culture"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_CULTURE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_CULTURE]) [refTable]
+where [refTable].[code_culture] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_culture" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_culture" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[CROP]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\lookup dim culture.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche].Columns[CROP]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="CROP"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[CROP]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_culture</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]"
+                      name="id_culture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_culture</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\lookup dim modalite"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim modalite"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_MODALITE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_MODALITE]) [refTable]
+where [refTable].[code_modalite] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_modalite" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_modalite" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[TREATMENT]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\lookup dim modalite.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche].Columns[TREATMENT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="TREATMENT"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[TREATMENT]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_modalite</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance].Columns[id_modalite]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance].Columns[id_modalite]"
+                      name="id_modalite"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_modalite</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\lookup dim temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_TEMPS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_TEMPS]) [refTable]
+where [refTable].[date_complete] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="date_complete" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="jour" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="mois" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="trimestre" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="annee" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_recolte]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\lookup dim temps.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche].Columns[date_recolte]"
+                      cachedDataType="dbDate"
+                      cachedName="date_recolte"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_recolte]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">date_complete</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      name="id_temps"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_temps</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\lookup dim unite suivi"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim unite suivi"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_UNITE_SUIVI]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_UNITE_SUIVI]) [refTable]
+where [refTable].[code_bloc] = ? and [refTable].[code_station] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_station" dataType="DT_WSTR" length="32" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_bloc" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BLOCK]};#{Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\lookup dim unite suivi.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche].Columns[code_station]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="code_station"
+                      lineageId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_station</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche].Columns[BLOCK]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="BLOCK"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BLOCK]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_bloc</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      name="id_unite_suivi"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_unite_suivi</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\lookup fact rendement"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup fact rendement"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[FACT_RENDEMENT]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[FACT_RENDEMENT]) [refTable]
+where [refTable].[id_lot] = ? and [refTable].[id_ligne_brute] = ? and [refTable].[id_temps] = ? and [refTable].[id_unite_suivi] = ? and [refTable].[id_modalite] = ? and [refTable].[id_culture] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_lot" dataType="DT_WSTR" length="38" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_ligne_brute" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_modalite" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_culture" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="rendement_commercialisable_kg_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="rendement_non_commercialisable_kg_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="residus_kg_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="prix_vente_eur_kg" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="valorisation_eur_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]};#{Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]};#{Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]};#{Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]};#{Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance].Columns[id_modalite]};#{Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\lookup fact rendement.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_lot</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_ligne_brute</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_temps]"
+                      cachedDataType="i4"
+                      cachedName="id_temps"
+                      lineageId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_temps</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_unite_suivi]"
+                      cachedDataType="i4"
+                      cachedName="id_unite_suivi"
+                      lineageId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_unite_suivi</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_modalite]"
+                      cachedDataType="i4"
+                      cachedName="id_modalite"
+                      lineageId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance].Columns[id_modalite]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_modalite</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche].Columns[id_culture]"
+                      cachedDataType="i4"
+                      cachedName="id_culture"
+                      lineageId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_culture</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fait rendement\src recoltes brutes"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="src recoltes brutes"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[RecoltesBrutes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fait rendement\src recoltes brutes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      length="38"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      name="id_lot"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[DATE]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[DATE]"
+                      name="DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BLOCK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BLOCK]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BLOCK]"
+                      name="BLOCK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[TREATMENT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[TREATMENT]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[TREATMENT]"
+                      name="TREATMENT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[CROP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CROP]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[CROP]"
+                      name="CROP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[MY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[MY]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[MY]"
+                      name="MY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[UY]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UY]"
+                      name="UY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[RY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[RY]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[RY]"
+                      name="RY"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UNIT_PRICE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[UNIT_PRICE]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[UNIT_PRICE]"
+                      name="UNIT_PRICE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BENEFITS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BENEFITS]"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].Columns[BENEFITS]"
+                      name="BENEFITS"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[charge_utc]"
+                      dataType="dbTimeStamp2"
+                      name="charge_utc"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      name="DATE" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[YEAR]"
+                      dataType="wstr"
+                      length="128"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[WEEK]"
+                      dataType="wstr"
+                      length="128"
+                      name="WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[DAP]"
+                      dataType="wstr"
+                      length="128"
+                      name="DAP" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      name="BLOCK" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[TREATMENT]"
+                      dataType="wstr"
+                      length="128"
+                      name="TREATMENT" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CROP]"
+                      dataType="wstr"
+                      length="128"
+                      name="CROP" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[MY]"
+                      dataType="wstr"
+                      length="128"
+                      name="MY" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      name="UNIT_PRICE" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BENEFITS]"
+                      dataType="wstr"
+                      length="128"
+                      name="BENEFITS" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[UY]"
+                      dataType="wstr"
+                      length="128"
+                      name="UY" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[RY]"
+                      dataType="wstr"
+                      length="128"
+                      name="RY" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[NMP]"
+                      dataType="wstr"
+                      length="128"
+                      name="NMP" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[NUP]"
+                      dataType="wstr"
+                      length="128"
+                      name="NUP" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[IMMATURE]"
+                      dataType="wstr"
+                      length="128"
+                      name="IMMATURE" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[DEFORMED]"
+                      dataType="wstr"
+                      length="128"
+                      name="DEFORMED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[APHID]"
+                      dataType="wstr"
+                      length="128"
+                      name="APHID" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BUG]"
+                      dataType="wstr"
+                      length="128"
+                      name="BUG" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BOLTED]"
+                      dataType="wstr"
+                      length="128"
+                      name="BOLTED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[WILTED]"
+                      dataType="wstr"
+                      length="128"
+                      name="WILTED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[THRIPS]"
+                      dataType="wstr"
+                      length="128"
+                      name="THRIPS" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[MOLLUSC]"
+                      dataType="wstr"
+                      length="128"
+                      name="MOLLUSC" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BLOSSOM_AND_ROT]"
+                      dataType="wstr"
+                      length="128"
+                      name="BLOSSOM_AND_ROT" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[SUNBURNED]"
+                      dataType="wstr"
+                      length="128"
+                      name="SUNBURNED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CLICK_BEETLE]"
+                      dataType="wstr"
+                      length="128"
+                      name="CLICK_BEETLE" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[TIP_BURN]"
+                      dataType="wstr"
+                      length="128"
+                      name="TIP_BURN" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[VIRUS]"
+                      dataType="wstr"
+                      length="128"
+                      name="VIRUS" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[RODENT_BIRD]"
+                      dataType="wstr"
+                      length="128"
+                      name="RODENT_BIRD" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[LEAF_MINER]"
+                      dataType="wstr"
+                      length="128"
+                      name="LEAF_MINER" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CORKY_MARK]"
+                      dataType="wstr"
+                      length="128"
+                      name="CORKY_MARK" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[ROTTEN]"
+                      dataType="wstr"
+                      length="128"
+                      name="ROTTEN" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CATERPILLAR]"
+                      dataType="wstr"
+                      length="128"
+                      name="CATERPILLAR" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[DISCOLORED]"
+                      dataType="wstr"
+                      length="128"
+                      name="DISCOLORED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[RHIZOCTONIA]"
+                      dataType="wstr"
+                      length="128"
+                      name="RHIZOCTONIA" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BOTRYTIS]"
+                      dataType="wstr"
+                      length="128"
+                      name="BOTRYTIS" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[POWDERY_MILDEW]"
+                      dataType="wstr"
+                      length="128"
+                      name="POWDERY_MILDEW" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[NECROSED]"
+                      dataType="wstr"
+                      length="128"
+                      name="NECROSED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[OVER_RIPPED]"
+                      dataType="wstr"
+                      length="128"
+                      name="OVER_RIPPED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[BROKEN]"
+                      dataType="wstr"
+                      length="128"
+                      name="BROKEN" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[SCLEROTINIA]"
+                      dataType="wstr"
+                      length="128"
+                      name="SCLEROTINIA" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[CRACKED]"
+                      dataType="wstr"
+                      length="128"
+                      name="CRACKED" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[SPIDERMITE]"
+                      dataType="wstr"
+                      length="128"
+                      name="SPIDERMITE" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[SOOTY_MOLD]"
+                      dataType="wstr"
+                      length="128"
+                      name="SOOTY_MOLD" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[OTHER]"
+                      dataType="wstr"
+                      length="128"
+                      name="OTHER" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[MILDEW]"
+                      dataType="wstr"
+                      length="128"
+                      name="MILDEW" />
+                    <externalMetadataColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB].ExternalColumns[OFF_TYPE]"
+                      dataType="wstr"
+                      length="128"
+                      name="OFF_TYPE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      name="id_lot" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE]"
+                      name="DATE" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[BLOCK]"
+                      name="BLOCK" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[TREATMENT]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[TREATMENT]"
+                      name="TREATMENT" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[CROP]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[CROP]"
+                      name="CROP" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[MY]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[MY]"
+                      name="MY" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[UY]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[UY]"
+                      name="UY" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[RY]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[RY]"
+                      name="RY" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[UNIT_PRICE]"
+                      name="UNIT_PRICE" />
+                    <outputColumn
+                      refId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[BENEFITS]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie d'erreur de source OLE DB].Columns[BENEFITS]"
+                      name="BENEFITS" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load fait rendement.Paths[LotValide]"
+              endId="Package\load fait rendement\col deriv.Inputs[Entrée de colonne dérivée]"
+              name="LotValide"
+              startId="Package\load fait rendement\cond split.Outputs[LotValide]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de colonne dérivée]"
+              endId="Package\load fait rendement\conv data.Inputs[Entrée de conversion de données]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load fait rendement\col deriv.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de conversion de données]"
+              endId="Package\load fait rendement\lookup dim temps.Inputs[Entrée de recherche]"
+              name="Sortie de conversion de données"
+              startId="Package\load fait rendement\conv data.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\load fait rendement\lookup dim unite suivi.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fait rendement\lookup dim temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\load fait rendement\lookup dim modalite.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fait rendement\lookup dim unite suivi.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\load fait rendement\lookup dim culture.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fait rendement\lookup dim modalite.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de recherche avec correspondance3]"
+              endId="Package\load fait rendement\lookup fact rendement.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fait rendement\lookup dim culture.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\load fait rendement\dest fact rendement.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\load fait rendement\lookup fact rendement.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\load fait rendement.Paths[Sortie de source OLE DB]"
+              endId="Package\load fait rendement\cond split.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source OLE DB"
+              startId="Package\load fait rendement\src recoltes brutes.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="169,42"
+          Id="Package\load fait rendement"
+          TopLeft="211,108.333332795236" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load fait rendement">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="164.5,42"
+          Id="Package\load fait rendement\src recoltes brutes"
+          TopLeft="121.5,102.374999491498" />
+        <NodeLayout
+          Size="123.5,42"
+          Id="Package\load fait rendement\cond split"
+          TopLeft="384.5,105.083332811379" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de source OLE DB]"
+          TopLeft="286,124.729166151438">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.5,0"
+              Start="0,0"
+              End="91,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="91,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="118,42"
+          Id="Package\load fait rendement\col deriv"
+          TopLeft="651,101.291666163546" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[LotValide]"
+          TopLeft="508,124.187499487462">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="143,0"
+              Start="0,0"
+              End="135.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="135.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="47.07865234375,5,41.3426953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="124.5,42"
+          Id="Package\load fait rendement\conv data"
+          TopLeft="653.5,199.87499900721" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de colonne dérivée]"
+          TopLeft="712.875,143.291666163546">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.5833328436646"
+              Start="0,0"
+              End="0,49.0833328436646">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.0833328436646" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161,42"
+          Id="Package\load fait rendement\lookup dim temps"
+          TopLeft="388,202.041665663115" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de conversion de données]"
+          TopLeft="653.5,221.958332335162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-104.5,0"
+              Start="0,0"
+              End="-97,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-97,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="179.5,42"
+          Id="Package\load fait rendement\lookup dim unite suivi"
+          TopLeft="116.5,199.87499900721" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="388,221.958332335162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-92,0"
+              Start="0,0"
+              End="-84.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-84.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-133.92701171875,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="172.5,42"
+          Id="Package\load fait rendement\lookup dim modalite"
+          TopLeft="124.5,304.041665663115" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="208.5,241.87499900721">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,62.1666666559047"
+              Start="0,0"
+              End="0,54.6666666559047">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,54.6666666559047" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,21.5286458279523,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,42"
+          Id="Package\load fait rendement\lookup dim culture"
+          TopLeft="368.5,299.333332859808" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="297,322.687499261461">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="71.5,0"
+              Start="0,0"
+              End="64,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="64,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-59.67701171875,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="182.5,42"
+          Id="Package\load fait rendement\lookup fact rendement"
+          TopLeft="621.5,296.91666525147" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de recherche avec correspondance3]"
+          TopLeft="532.5,319.124999055639">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89,0"
+              Start="0,0"
+              End="81.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="81.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-50.92701171875,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.5,42"
+          Id="Package\load fait rendement\dest fact rendement"
+          TopLeft="367.777777777778,379.768516632188" />
+        <EdgeLayout
+          Id="Package\load fait rendement.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="712.75,338.91666525147">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-259.222222222222,40.8518513807178"
+              Start="0,0"
+              End="-259.222222222222,33.3518513807178">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.4259256903589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.4259256903589"
+                    Point2="0,20.4259256903589"
+                    Point3="-4,20.4259256903589" />
+                  <mssgle:LineSegment
+                    End="-255.222222222222,20.4259256903589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-255.222222222222,20.4259256903589"
+                    Point2="-259.222222222222,20.4259256903589"
+                    Point3="-259.222222222222,24.4259256903589" />
+                  <mssgle:LineSegment
+                    End="-259.222222222222,33.3518513807178" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-221.113122829861,25.4259256903589,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\src recoltes brutes">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\lookup dim temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_TEMPS]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\lookup dim unite suivi">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_UNITE_SUIVI]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\lookup dim modalite">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_MODALITE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\lookup dim culture">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_CULTURE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\lookup fact rendement">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[FACT_RENDEMENT]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fait rendement\dest fact rendement">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

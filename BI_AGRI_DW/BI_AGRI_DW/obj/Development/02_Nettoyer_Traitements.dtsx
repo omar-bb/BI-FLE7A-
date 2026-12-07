@@ -1,0 +1,1054 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/5/2026 10:51:58 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMARBENBRAHD7F9"
+  DTS:CreatorName="OMARBENBRAHD7F9\omarbenbrahim"
+  DTS:DTSID="{A90DCD33-8246-4FEE-915C-B4B6F5A7E7DB}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{10EC15C2-022F-4A0E-82D5-8F47760E5C52}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{6EA15409-3E5E-41B5-B6FE-6D678648BD23}"
+      DTS:ObjectName="localhost.BI_AGRI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI_AGRI_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{6EA15409-3E5E-41B5-B6FE-6D678648BD23}localhost.BI_AGRI_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1816CBEF-A9B3-4825-BE1E-5F797F2FB1AC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLotBrut">
+      <DTS:VariableValue
+        DTS:DataType="8">{5F5BFA38-838D-4D00-B7E1-39E68FCDDE26}</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\load clean data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{4281F599-D41D-46F6-B953-C54DA9C0AAA3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load clean data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load clean data\nouv col"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="nouv col"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée].Columns[date_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="date_brute"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]" />
+                    <inputColumn
+                      refId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée].Columns[unite_source]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="unite_source"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[unite_source]" />
+                    <inputColumn
+                      refId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée].Columns[quantite_source]"
+                      cachedDataType="numeric"
+                      cachedName="quantite_source"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[quantite_source]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[date_application]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[date_application]"
+                      name="date_application"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_DBDATE)([SUBSTRING](#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]},7,4) + "-" + [SUBSTRING](#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]},4,2) + "-" + [SUBSTRING](#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]},1,2))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)(SUBSTRING(date_brute,7,4) + "-" + SUBSTRING(date_brute,4,2) + "-" + SUBSTRING(date_brute,1,2))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[unite_source]} == "g/m²" ? (DT_NUMERIC,18,9)(#{Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[quantite_source]} * 10) : NULL(DT_NUMERIC,18,9)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">unite_source == "g/m²" ? (DT_NUMERIC,18,9)(quantite_source * 10) : NULL(DT_NUMERIC,18,9)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load clean data\nouv col.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\nouv col.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load clean data\nouv col.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load clean data\numerical conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              localeId="1033"
+              name="numerical conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données].Columns[quantite_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="quantite_brute"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[quantite_brute]" />
+                    <inputColumn
+                      refId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données].Columns[cout_intrant_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="cout_intrant_brut"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_intrant_brut]" />
+                    <inputColumn
+                      refId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données].Columns[cout_main_oeuvre_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="cout_main_oeuvre_brut"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_brut]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[quantite_source]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[quantite_source]"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[quantite_brute]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_intrant_brut]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_brut]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load clean data\numerical conversion.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\numerical conversion.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load clean data\numerical conversion.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load clean data\trait clean dest"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="trait clean dest"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[TraitementsNettoyes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load clean data\trait clean dest.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[bloc]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="bloc"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[bloc]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[bloc]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[culture]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="culture"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[culture]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[culture]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[produit]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="produit"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[produit]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[produit]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[cible]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="cible"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cible]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cible]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[unite_source]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="unite_source"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[unite_source]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[unite_source]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[quantite_source]"
+                      cachedDataType="numeric"
+                      cachedName="quantite_source"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_source]"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[quantite_source]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[cout_intrant_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_intrant_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_main_oeuvre_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      lineageId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[date_application]"
+                      cachedDataType="dbDate"
+                      cachedName="date_application"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[date_application]"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[date_application]" />
+                    <inputColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].Columns[dose_kg_ha]"
+                      cachedDataType="numeric"
+                      cachedName="dose_kg_ha"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      lineageId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[date_application]"
+                      dataType="dbDate"
+                      name="date_application" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[bloc]"
+                      dataType="wstr"
+                      length="128"
+                      name="bloc" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[culture]"
+                      dataType="wstr"
+                      length="128"
+                      name="culture" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[produit]"
+                      dataType="wstr"
+                      length="128"
+                      name="produit" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      name="cible" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_source]"
+                      dataType="numeric"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      name="unite_source" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      dataType="numeric"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load clean data\trait clean dest.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\trait clean dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\trait clean dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load clean data\trait clean dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\trait clean dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load clean data\traitement source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="traitement source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[PratiquesBrutes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT p.id_lot, p.id_ligne_brute,
+       p.[DATE] AS date_brute,
+       p.[BLOCK] AS bloc,
+       p.CROP AS culture,
+       p.[INPUT] AS produit,
+       p.PEST_TARGETED AS cible,
+       p.AMOUNT AS quantite_brute,
+       p.AMOUNT_UNIT AS unite_source,
+       p.INPUT_COST AS cout_intrant_brut,
+       p.LABOR_COST AS cout_main_oeuvre_brut
+FROM stg.PratiquesBrutes AS p
+WHERE p.id_lot = ?
+  AND p.INTERVENTION = N'pesticide_application'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM stg.TraitementsNettoyes AS t
+      WHERE t.id_lot = p.id_lot
+        AND t.id_ligne_brute = p.id_ligne_brute
+  )</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping">"Parameter0:Input",{1816CBEF-A9B3-4825-BE1E-5F797F2FB1AC};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load clean data\traitement source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      length="38"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      name="id_lot"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[date_brute]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[date_brute]"
+                      name="date_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[bloc]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[bloc]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[bloc]"
+                      name="bloc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[culture]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[culture]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[culture]"
+                      name="culture"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[produit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[produit]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[produit]"
+                      name="produit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cible]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cible]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cible]"
+                      name="cible"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[quantite_brute]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[quantite_brute]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[quantite_brute]"
+                      name="quantite_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[unite_source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[unite_source]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[unite_source]"
+                      name="unite_source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_intrant_brut]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cout_intrant_brut]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_intrant_brut]"
+                      name="cout_intrant_brut"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_brut]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cout_main_oeuvre_brut]"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_brut]"
+                      name="cout_main_oeuvre_brut"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[date_brute]"
+                      dataType="wstr"
+                      length="128"
+                      name="date_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[bloc]"
+                      dataType="wstr"
+                      length="128"
+                      name="bloc" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[culture]"
+                      dataType="wstr"
+                      length="128"
+                      name="culture" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[produit]"
+                      dataType="wstr"
+                      length="128"
+                      name="produit" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      name="cible" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[quantite_brute]"
+                      dataType="wstr"
+                      length="128"
+                      name="quantite_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      name="unite_source" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cout_intrant_brut]"
+                      dataType="wstr"
+                      length="128"
+                      name="cout_intrant_brut" />
+                    <externalMetadataColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB].ExternalColumns[cout_main_oeuvre_brut]"
+                      dataType="wstr"
+                      length="128"
+                      name="cout_main_oeuvre_brut" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      name="id_lot" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[date_brute]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[date_brute]"
+                      name="date_brute" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[bloc]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[bloc]"
+                      name="bloc" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[culture]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[culture]"
+                      name="culture" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[produit]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[produit]"
+                      name="produit" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cible]"
+                      name="cible" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[quantite_brute]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[quantite_brute]"
+                      name="quantite_brute" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[unite_source]"
+                      name="unite_source" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_intrant_brut]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_intrant_brut]"
+                      name="cout_intrant_brut" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_main_oeuvre_brut]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_main_oeuvre_brut]"
+                      name="cout_main_oeuvre_brut" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load clean data\traitement source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load clean data.Paths[Sortie de colonne dérivée]"
+              endId="Package\load clean data\trait clean dest.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load clean data\nouv col.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load clean data.Paths[Sortie de conversion de données]"
+              endId="Package\load clean data\nouv col.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de conversion de données"
+              startId="Package\load clean data\numerical conversion.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\load clean data.Paths[Sortie de source OLE DB]"
+              endId="Package\load clean data\numerical conversion.Inputs[Entrée de conversion de données]"
+              name="Sortie de source OLE DB"
+              startId="Package\load clean data\traitement source.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="150,42"
+          Id="Package\load clean data"
+          TopLeft="113,107.249999467283" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load clean data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="160,42"
+          Id="Package\load clean data\traitement source"
+          TopLeft="139,59.0416663734035" />
+        <NodeLayout
+          Size="178.5,42"
+          Id="Package\load clean data\numerical conversion"
+          TopLeft="383,62.8333330212368" />
+        <EdgeLayout
+          Id="Package\load clean data.Paths[Sortie de source OLE DB]"
+          TopLeft="299,81.9374996973202">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84,0"
+              Start="0,0"
+              End="76.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="76.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="118,42"
+          Id="Package\load clean data\nouv col"
+          TopLeft="413,172.791665808401" />
+        <EdgeLayout
+          Id="Package\load clean data.Paths[Sortie de conversion de données]"
+          TopLeft="472.125,104.833333021237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,67.9583327871644"
+              Start="0,0"
+              End="0,60.4583327871644">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,60.4583327871644" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="147,42"
+          Id="Package\load clean data\trait clean dest"
+          TopLeft="132,168.791665905259" />
+        <EdgeLayout
+          Id="Package\load clean data.Paths[Sortie de colonne dérivée]"
+          TopLeft="413,191.79166585683">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-134,0"
+              Start="0,0"
+              End="-126.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-126.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load clean data\traitement source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load clean data\trait clean dest">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

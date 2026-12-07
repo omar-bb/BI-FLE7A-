@@ -1,0 +1,46 @@
+Suivi agricole d’Alénya — Dashboard Streamlit
+=============================================
+
+Lancer dans la VM Windows qui héberge SQL Server et BI_AGRI_DW.
+La connexion utilise localhost, le pilote ODBC 18 et l’authentification
+Windows. Dans PowerShell, se placer dans le dossier contenant app.py.
+
+Avec un environnement existant, utiliser le chemin de son python.exe.
+Pour créer un environnement dans ce dossier, exécuter ces commandes.
+
+  py -3.13 -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
+
+Dans la barre latérale, choisir une page puis la campagne et le bloc.
+Les pages proposent aussi des filtres adaptés à chaque volet. Si une
+source contient plusieurs lots, choisir le lot validé dans Lots d’import.
+Les cartes qualité et conformité des pesticides portent sur le lot complet.
+
+Points de contrôle du chargement d’Alénya
+
+  Vue d’ensemble                Six combinaisons campagne et bloc
+  Irrigation, 2022 et bloc I    190 relevés, 226,6 L/m² par aspersion
+                                 et 200,7 L/m² en goutte-à-goutte
+  Rendement, poivron            522 récoltes et 36 bilans de campagne
+  Prévisions du rendement       144 prévisions 2022, 18 unités par valeur de k
+  Fertilisation                 15 apports
+  Santé, oïdium                 18 720 observations, dont 166 sans mesure
+  Pesticides                    21 applications, 5 produits
+
+Les indicateurs portent sur les données historiques effectivement
+chargées. Les taux de conformité sont calculés à partir des verdicts
+documentés dans FACT_CONTROLE_TRAITEMENT.
+
+Prévisions du rendement
+
+Dans Analyse, ouvrir Prévisions du rendement. Les prévisions de Karim
+sont lues dans dw.FACT_PREVISION_RENDEMENT avec la connexion SQL Server
+de l’application. Pour les charger, suivre la section 8 de
+BI_AGRI_DW/Chargement_SSIS_Alenya.txt. À k = 6 et sans filtre de bloc,
+le tableau Prévu et observé doit afficher 18 unités.
+
+Garder le dossier artefacts_rendement à côté de app.py. Il contient les
+métriques du notebook, les coefficients, les informations du modèle et
+le modèle utilisé par le simulateur. Réinstaller requirements.txt dans
+l’environnement de l’application pour activer le simulateur.

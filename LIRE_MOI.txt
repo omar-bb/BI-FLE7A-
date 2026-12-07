@@ -1,0 +1,148 @@
+BI_AGRI_DW | Données sources pour l’essai d’Alénya
+=================================================
+
+PÉRIMÈTRE
+
+Essai de cultures maraîchères sous abri à la station INRAE d’Alénya,
+Pyrénées-Orientales, Occitanie, France. Les données couvrent les campagnes
+2021 et 2022, trois blocs expérimentaux (I, II, III) et six modalités
+par bloc et par campagne. Le poivron est cultivé seul (control) ou associé
+au basilic, au persil, à la laitue, à l’oignon ou au haricot vert.
+
+Source originaire
+Perrin, Benjamin ; Leroy, Cindy ; Parès, Laure ; Goude, Michael ;
+Salvador, Benjamin ; Comes, Lucile ; Huot-Marchand, Raphaël ;
+Guillot, Esther ; Lefèvre, Amélie (2023).
+Experimental dataset of the impact assessment of vegetable intercropping
+on agroeconomic performances, pests and beneficials, and soil resources.
+Recherche Data Gouv, version 2.0.
+https://doi.org/10.57745/QXZRDX
+
+Licence CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Article et protocole de l’essai
+https://doi.org/10.1016/j.dib.2023.109607
+
+Ce pack redistribue une sélection des fichiers du dépôt. Les octets des
+fichiers sources et des figures sont identiques aux originaux. Les valeurs
+de contrôle ci-dessous proviennent de la lecture des CSV hors en-tête.
+
+
+FICHIERS DU PACK
+
+  sources_originales/
+    01_…   Dictionnaire des variables, 250 entrées
+    02_…   Registre des interventions et des coûts, 549 lignes
+    04_…   Irrigation, tension hydrique et conditions climatiques, 380 lignes
+    06_…   Récoltes, défauts et valorisation, 681 lignes
+    07_…   Synthèse de récolte de l’étude, 66 lignes
+    08_…   Observations foliaires sur le poivron, 18 720 lignes
+    09_…   Observations des racines du poivron, 720 lignes
+
+  protocole/
+    Fig.8.   Dispositif expérimental
+    Fig.10.  Calendrier des cultures et des mesures
+
+Les préfixes des fichiers suivent la numérotation du dépôt INRAE.
+
+
+ALIMENTATION DES CINQ TABLES DE FAITS
+
+Fact_Irrigation | fichier 04
+  Une ligne par jour et bloc après dépivotage des six colonnes SIA et TIA.
+  SIA représente l’aspersion et TIA le goutte-à-goutte. Les quantités
+  d’eau apportée sont mesurées en L/m². Les variables de température
+  et d’humidité relative portent également un suffixe de bloc. PET
+  représente l’évapotranspiration potentielle de la station.
+  Contrôle attendu après dépivotage par bloc, 380 jours × 3 = 1 140 lignes.
+
+Fact_Rendement | fichier 06
+  Une ligne par date, bloc, modalité et culture récoltée. MY, UY et RY
+  correspondent respectivement au rendement commercialisable, non
+  commercialisable et aux résidus, en kg/m². Le CSV nomme BENEFITS la
+  colonne que le dictionnaire décrit sous BENEFIT, en €/m².
+  Utiliser le fichier 07 comme synthèse indépendante pour rapprochement.
+
+Fact_Fertilisation | fichier 02, INTERVENTION = fertilizing
+  Une ligne par enregistrement d’apport. Conserver le jour, le bloc,
+  le produit INPUT, AMOUNT, AMOUNT_UNIT, INPUT_COST et LABOR_COST.
+  Contrôle attendu, 15 lignes sources et 3 libellés d’engrais.
+  Les quantités sont en g/m² et les deux coûts surfaciques en €/m².
+  Pour comparer le coût à la production, aligner période, bloc et
+  périmètre des surfaces avant de calculer le ratio.
+
+Fact_Maladie | fichiers 08 et 09
+  Une ligne par date, bloc, modalité, plant, organe observé et indicateur.
+  Pour les observations foliaires, inclure la position LEAF_POSTION
+  (orthographe de la source). Pour les racines, conserver l’indice RNI
+  et les indicateurs de symptômes visuels. Le fichier 08 contient aussi
+  les comptages de ravageurs et d’auxiliaires.
+  Pour l’oïdium foliaire, le dénominateur du taux est le nombre de feuilles
+  avec une valeur observée (0 ou 1). La surface touchée et la validation
+  d’alertes demandent des données complémentaires.
+
+Fact_Traitement_Pesticide | fichier 02, INTERVENTION = pesticide_application
+  Une ligne par enregistrement d’application. Conserver le jour, le bloc,
+  le produit INPUT, les unités, les coûts surfaciques et PEST_TARGETED.
+  Compter les lignes enregistrées et préciser le grain de ce comptage.
+  Contrôle attendu, 21 lignes sources et 5 libellés de produits.
+  AMOUNT_UNIT contient 18 lignes en g/m² et 3 en linear_meter/m².
+  Convertir les doses massiques de g/m² en kg/ha avec un facteur 10.
+  Conserver les doses exprimées en longueur dans un indicateur distinct.
+  La qualification réglementaire exige un rapprochement documenté
+  de chaque produit avec son AMM et l’usage autorisé à la date de
+  traitement. Pour les cas sans preuve, conserver un statut « non évalué ».
+  Registre ANSES https://ephy.anses.fr/
+
+
+CLÉS COMMUNES ET PÉRIMÈTRE DES MESURES
+
+Dimensions communes proposées pour BI_AGRI_DW
+  DIM_TEMPS à partir des dates du calendrier
+  DIM_BLOC à partir de BLOCK et du périmètre de la station
+  DIM_MODALITE à partir de TREATMENT
+  DIM_CULTURE à partir de CROP et du protocole pour les observations
+  Référentiels dédiés pour les produits et les indicateurs sanitaires
+
+Les fichiers 06, 08 et 09 couvrent les mêmes 36 combinaisons
+YEAR + BLOCK + TREATMENT. Le jour et le bloc servent au rapprochement
+avec la météo. Le calendrier doit aussi couvrir les dates hors du
+fichier 04, par exemple le 1er octobre 2021 pour 120 observations
+racinaires.
+
+Les volumes d’irrigation et les applications sélectionnées du fichier
+02 se regroupent au niveau bloc. Dans le registre, all signale un
+périmètre commun. Afficher les rendements et maladies par modalité,
+puis croiser les cinq volets au niveau campagne et bloc. Dans le DW,
+relier les faits via leurs dimensions communes et calculer chaque
+agrégat à son grain avant de rapprocher les résultats. Affecter
+l’irrigation ou une dose appliquée à chacune des six modalités
+multiplierait artificiellement la mesure.
+
+
+DÉMONSTRATION DE NETTOYAGE SSIS
+
+1. Charger les CSV dans le staging sous forme de texte et enregistrer
+   le fichier d’origine et le numéro de ligne. Paramétrer UTF-8, le
+   séparateur point-virgule, le qualificateur guillemet double et
+   les en-têtes de la première ligne.
+2. Convertir DATE et JOUR depuis jj/mm/aaaa, puis typer les décimaux à
+   partir du séparateur décimal point. Vérifier la cohérence de YEAR.
+3. Traiter les cellules vides et le marqueur na comme valeurs
+   manquantes. Conserver les zéros mesurés. Sur POWDERY_MILDEW dans
+   08, le fichier contient 17 412 zéros, 1 142 uns et 166 valeurs na.
+4. Dépivoter l’irrigation par bloc et normaliser les unités d’intrants
+   à partir du couple valeur–unité. Garder les valeurs brutes pour
+   l’audit de transformation.
+5. Journaliser les anomalies. Le registre 02 contient une paire de
+   lignes identiques, bloc III, 03/06/2022, pruning_and_trellising.
+   Il s’agit d’un doublon potentiel dans les travaux culturaux.
+   Faire valider son traitement avant de l’écarter d’un total.
+6. Enregistrer les effectifs chargés, les exceptions et les tests de
+   clés avant et après traitement. Les 681 récoltes et les 18 720
+   observations foliaires ont une date présente dans le fichier 04.
+   Pour les racines, 600 lignes sur 720 ont une date présente.
+
+Les deux campagnes suffisent pour un tableau de bord descriptif sur
+l’essai. Une validation prédictive demanderait davantage de campagnes.

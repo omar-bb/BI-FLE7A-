@@ -1,0 +1,1620 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/5/2026 9:44:40 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMARBENBRAHD7F9"
+  DTS:CreatorName="OMARBENBRAHD7F9\omarbenbrahim"
+  DTS:DTSID="{A88F9EBC-AB3D-4CB8-A452-6F63724E2A12}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{3EF6C30B-031F-4EBC-B2FB-08871E0C7F14}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[cultural_practices _and_economic_costs_flatfile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{EBAB7817-3B5B-4C8A-B3DA-07E12D14DF95}"
+      DTS:ObjectName="cultural_practices _and_economic_costs_flatfile">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="\\Mac\Home\Downloads\DW_PROJ_AGRI\sources_originales\02_Cultural_practices _and_economic_costs.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DATE"
+              DTS:DTSID="{B17A1454-3DE4-41DF-9C48-72B41830B4EC}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="YEAR"
+              DTS:DTSID="{6A913E49-7C46-4A80-89BB-10EA018D02A3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WEEK"
+              DTS:DTSID="{EAF498C7-429A-455B-9ADA-B0CB8584036B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DAP"
+              DTS:DTSID="{95B904B1-5333-4C87-AB90-E43DAFFBD2C6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BLOCK"
+              DTS:DTSID="{9AD407AB-0672-452C-A74E-26022723FFF7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TREATMENT"
+              DTS:DTSID="{8F630B26-6182-40CF-A4A3-65B39385ECB8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CONTROL"
+              DTS:DTSID="{DE996BA4-510A-408A-B676-8BCD67945B54}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="BASIL"
+              DTS:DTSID="{0374FFB2-3C8F-4B13-8477-91F7669AE461}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PARSLEY"
+              DTS:DTSID="{1E0CD402-D811-4CC5-A78A-F739872EF375}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LETTUCE"
+              DTS:DTSID="{4AEDD496-00AE-4164-A09E-89DC56E5C270}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ONION"
+              DTS:DTSID="{C3794EFA-B9FA-4378-BC89-C4DA1716F716}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FRENCH_BEAN"
+              DTS:DTSID="{6C8699E6-6C16-487C-8B82-1DB0D7D6AEE0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CROP"
+              DTS:DTSID="{CA84BB88-FDCD-451F-88AB-EB2D03F585D1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INTERVENTION"
+              DTS:DTSID="{424F0E5E-0F3F-49AB-AF16-03E5CD9D0276}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INPUT"
+              DTS:DTSID="{ABCA0571-A6A6-457E-8F88-C5322308FF92}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AMOUNT"
+              DTS:DTSID="{6B2B3EB6-38F2-4A90-B525-AC836F83F369}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="AMOUNT_UNIT"
+              DTS:DTSID="{CF3A01E5-D176-447B-B56F-F9E1DC017C47}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INPUT_UNIT_PRICE"
+              DTS:DTSID="{68393D9F-01A8-4990-9970-0E749637A1A6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PRICE_UNIT"
+              DTS:DTSID="{A5471691-032E-459E-9B96-E64DEEA0A95A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="INPUT_COST"
+              DTS:DTSID="{3DDC88F7-2AF3-4CB5-93AF-6A7F271197AB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PEST_TARGETED"
+              DTS:DTSID="{A6F77E6E-32AA-4981-B81C-5D783269B486}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="WORKING_TIME"
+              DTS:DTSID="{30FFB469-71CC-4CC9-8F51-D8E09D502443}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="HOURLY_LABOR_COST"
+              DTS:DTSID="{0AF8CE37-6BE1-4F80-8452-EC6E51AEC9A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LABOR_COST"
+              DTS:DTSID="{85B4B714-E4F5-465D-9A93-F72505C65305}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="128"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DETAILS"
+              DTS:DTSID="{63E5EFB1-55EA-4BF9-B514-2D3B3AF4BC76}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A388FBAA-A3CA-41B8-8875-6026C1516929}"
+      DTS:ObjectName="localhost.BI_AGRI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI_AGRI_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package-{A388FBAA-A3CA-41B8-8875-6026C1516929}localhost.BI_AGRI_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\load file"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{9AF4AE13-3E93-4013-8FE0-A4B74065BC6C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load file"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load file\derived column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="derived column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load file\derived column.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load file\derived column.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load file\derived column.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load file\derived column.Outputs[Sortie de colonne dérivée].Columns[id_lot]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="38"
+                      lineageId="Package\load file\derived column.Outputs[Sortie de colonne dérivée].Columns[id_lot]"
+                      name="id_lot"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,38)@[System::ExecutionInstanceGUID]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,38)@[System::ExecutionInstanceGUID]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load file\derived column.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load file\derived column.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load file\derived column.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load file\derived column.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load file\derived column.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load file\derived column.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load file\destination pratique brut"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="destination pratique brut"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[PratiquesBrutes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load file\destination pratique brut.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[DATE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="DATE"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DATE]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[YEAR]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="YEAR"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[YEAR]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[YEAR]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[WEEK]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="WEEK"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[WEEK]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WEEK]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[DAP]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="DAP"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DAP]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DAP]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[BLOCK]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="BLOCK"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[BLOCK]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BLOCK]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[TREATMENT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="TREATMENT"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[TREATMENT]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[TREATMENT]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[CONTROL]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="CONTROL"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[CONTROL]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CONTROL]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[BASIL]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="BASIL"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[BASIL]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BASIL]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[PARSLEY]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="PARSLEY"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PARSLEY]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PARSLEY]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[LETTUCE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="LETTUCE"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[LETTUCE]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LETTUCE]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[ONION]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="ONION"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[ONION]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[ONION]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[FRENCH_BEAN]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="FRENCH_BEAN"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[FRENCH_BEAN]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[FRENCH_BEAN]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[CROP]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="CROP"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[CROP]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CROP]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[INTERVENTION]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INTERVENTION"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INTERVENTION]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INTERVENTION]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[INPUT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[AMOUNT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="AMOUNT"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[AMOUNT]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[AMOUNT_UNIT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="AMOUNT_UNIT"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[AMOUNT_UNIT]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT_UNIT]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[INPUT_UNIT_PRICE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT_UNIT_PRICE"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT_UNIT_PRICE]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_UNIT_PRICE]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[PRICE_UNIT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="PRICE_UNIT"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PRICE_UNIT]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PRICE_UNIT]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[INPUT_COST]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT_COST"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT_COST]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_COST]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[PEST_TARGETED]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="PEST_TARGETED"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PEST_TARGETED]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PEST_TARGETED]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[WORKING_TIME]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="WORKING_TIME"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[WORKING_TIME]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WORKING_TIME]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[HOURLY_LABOR_COST]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="HOURLY_LABOR_COST"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[HOURLY_LABOR_COST]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[HOURLY_LABOR_COST]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[LABOR_COST]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="LABOR_COST"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[LABOR_COST]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LABOR_COST]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[DETAILS]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="DETAILS"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DETAILS]"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DETAILS]" />
+                    <inputColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      externalMetadataColumnId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\load file\derived column.Outputs[Sortie de colonne dérivée].Columns[id_lot]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[charge_utc]"
+                      dataType="dbTimeStamp2"
+                      name="charge_utc"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      name="DATE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[YEAR]"
+                      dataType="wstr"
+                      length="128"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[WEEK]"
+                      dataType="wstr"
+                      length="128"
+                      name="WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DAP]"
+                      dataType="wstr"
+                      length="128"
+                      name="DAP" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      name="BLOCK" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[TREATMENT]"
+                      dataType="wstr"
+                      length="128"
+                      name="TREATMENT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[CONTROL]"
+                      dataType="wstr"
+                      length="128"
+                      name="CONTROL" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[BASIL]"
+                      dataType="wstr"
+                      length="128"
+                      name="BASIL" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PARSLEY]"
+                      dataType="wstr"
+                      length="128"
+                      name="PARSLEY" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[LETTUCE]"
+                      dataType="wstr"
+                      length="128"
+                      name="LETTUCE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[ONION]"
+                      dataType="wstr"
+                      length="128"
+                      name="ONION" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[FRENCH_BEAN]"
+                      dataType="wstr"
+                      length="128"
+                      name="FRENCH_BEAN" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[CROP]"
+                      dataType="wstr"
+                      length="128"
+                      name="CROP" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INTERVENTION]"
+                      dataType="wstr"
+                      length="128"
+                      name="INTERVENTION" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[AMOUNT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_UNIT_PRICE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PRICE_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="PRICE_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[INPUT_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[PEST_TARGETED]"
+                      dataType="wstr"
+                      length="128"
+                      name="PEST_TARGETED" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[WORKING_TIME]"
+                      dataType="wstr"
+                      length="128"
+                      name="WORKING_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[HOURLY_LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="HOURLY_LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB].ExternalColumns[DETAILS]"
+                      dataType="wstr"
+                      length="128"
+                      name="DETAILS" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load file\destination pratique brut.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load file\destination pratique brut.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load file\destination pratique brut.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load file\destination pratique brut.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load file\destination pratique brut.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load file\source file"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="source file"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load file\source file.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[cultural_practices _and_economic_costs_flatfile]"
+                  connectionManagerRefId="Package.ConnectionManagers[cultural_practices _and_economic_costs_flatfile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load file\source file.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DATE]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DATE]"
+                      name="DATE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[YEAR]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[YEAR]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[YEAR]"
+                      name="YEAR"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WEEK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[WEEK]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WEEK]"
+                      name="WEEK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DAP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DAP]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DAP]"
+                      name="DAP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BLOCK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[BLOCK]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BLOCK]"
+                      name="BLOCK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[TREATMENT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[TREATMENT]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[TREATMENT]"
+                      name="TREATMENT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CONTROL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[CONTROL]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CONTROL]"
+                      name="CONTROL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BASIL]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[BASIL]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[BASIL]"
+                      name="BASIL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PARSLEY]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PARSLEY]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PARSLEY]"
+                      name="PARSLEY"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LETTUCE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[LETTUCE]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LETTUCE]"
+                      name="LETTUCE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[ONION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[ONION]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[ONION]"
+                      name="ONION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[FRENCH_BEAN]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[FRENCH_BEAN]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[FRENCH_BEAN]"
+                      name="FRENCH_BEAN"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CROP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[CROP]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[CROP]"
+                      name="CROP"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INTERVENTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INTERVENTION]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INTERVENTION]"
+                      name="INTERVENTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT]"
+                      name="INPUT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[AMOUNT]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT]"
+                      name="AMOUNT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[AMOUNT_UNIT]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[AMOUNT_UNIT]"
+                      name="AMOUNT_UNIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT_UNIT_PRICE]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_UNIT_PRICE]"
+                      name="INPUT_UNIT_PRICE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PRICE_UNIT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PRICE_UNIT]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PRICE_UNIT]"
+                      name="PRICE_UNIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_COST]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT_COST]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[INPUT_COST]"
+                      name="INPUT_COST"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PEST_TARGETED]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PEST_TARGETED]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[PEST_TARGETED]"
+                      name="PEST_TARGETED"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WORKING_TIME]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[WORKING_TIME]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[WORKING_TIME]"
+                      name="WORKING_TIME"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[HOURLY_LABOR_COST]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[HOURLY_LABOR_COST]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[HOURLY_LABOR_COST]"
+                      name="HOURLY_LABOR_COST"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LABOR_COST]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[LABOR_COST]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[LABOR_COST]"
+                      name="LABOR_COST"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DETAILS]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DETAILS]"
+                      length="128"
+                      lineageId="Package\load file\source file.Outputs[Sortie de source de fichier plat].Columns[DETAILS]"
+                      name="DETAILS"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      name="DATE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[YEAR]"
+                      dataType="wstr"
+                      length="128"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[WEEK]"
+                      dataType="wstr"
+                      length="128"
+                      name="WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DAP]"
+                      dataType="wstr"
+                      length="128"
+                      name="DAP" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      name="BLOCK" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[TREATMENT]"
+                      dataType="wstr"
+                      length="128"
+                      name="TREATMENT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[CONTROL]"
+                      dataType="wstr"
+                      length="128"
+                      name="CONTROL" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[BASIL]"
+                      dataType="wstr"
+                      length="128"
+                      name="BASIL" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PARSLEY]"
+                      dataType="wstr"
+                      length="128"
+                      name="PARSLEY" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[LETTUCE]"
+                      dataType="wstr"
+                      length="128"
+                      name="LETTUCE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[ONION]"
+                      dataType="wstr"
+                      length="128"
+                      name="ONION" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[FRENCH_BEAN]"
+                      dataType="wstr"
+                      length="128"
+                      name="FRENCH_BEAN" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[CROP]"
+                      dataType="wstr"
+                      length="128"
+                      name="CROP" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INTERVENTION]"
+                      dataType="wstr"
+                      length="128"
+                      name="INTERVENTION" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[AMOUNT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_UNIT_PRICE" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PRICE_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="PRICE_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[INPUT_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[PEST_TARGETED]"
+                      dataType="wstr"
+                      length="128"
+                      name="PEST_TARGETED" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[WORKING_TIME]"
+                      dataType="wstr"
+                      length="128"
+                      name="WORKING_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[HOURLY_LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="HOURLY_LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load file\source file.Outputs[Sortie de source de fichier plat].ExternalColumns[DETAILS]"
+                      dataType="wstr"
+                      length="128"
+                      name="DETAILS" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load file\source file.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load file.Paths[Sortie de colonne dérivée]"
+              endId="Package\load file\destination pratique brut.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load file\derived column.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load file.Paths[Sortie de source de fichier plat]"
+              endId="Package\load file\derived column.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source de fichier plat"
+              startId="Package\load file\source file.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="115,42"
+          Id="Package\load file"
+          TopLeft="203,86.6666662361887" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load file">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="127,42"
+          Id="Package\load file\source file"
+          TopLeft="136,88.8333328920934" />
+        <NodeLayout
+          Size="150,42"
+          Id="Package\load file\derived column"
+          TopLeft="339.5,86.6666662361887" />
+        <EdgeLayout
+          Id="Package\load file.Paths[Sortie de source de fichier plat]"
+          TopLeft="263,108.749999564141">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="76.5,0"
+              Start="0,0"
+              End="69,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="69,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="191.5,42"
+          Id="Package\load file\destination pratique brut"
+          TopLeft="569,82.3333329243792" />
+        <EdgeLayout
+          Id="Package\load file.Paths[Sortie de colonne dérivée]"
+          TopLeft="489.5,105.499999580284">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="79.5,0"
+              Start="0,0"
+              End="72,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="72,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load file\destination pratique brut">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

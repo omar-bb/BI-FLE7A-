@@ -1,0 +1,2067 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 11:59:30 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMARBENBRAHD7F9"
+  DTS:CreatorName="OMARBENBRAHD7F9\omarbenbrahim"
+  DTS:DTSID="{13158F2D-4398-4AFA-8682-709FA88829A9}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{7D69B119-FC35-4D23-B1EA-0C223F576095}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{9AC9DA0C-39D1-45ED-8286-46B5B38CA562}"
+      DTS:ObjectName="localhost.BI_AGRI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI_AGRI_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{9AC9DA0C-39D1-45ED-8286-46B5B38CA562}localhost.BI_AGRI_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D5A00CFB-3714-494E-9DF1-722DE5CB0FA3}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLotBrut">
+      <DTS:VariableValue
+        DTS:DataType="8">{5F5BFA38-838D-4D00-B7E1-39E68FCDDE26}</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\load fact table trait"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{B9EABC77-2731-4482-9BCD-89D385D99924}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load fact table trait"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load fact table trait\add code station"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="add code station"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\add code station.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load fact table trait\add code station.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="32"
+                      lineageId="Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      name="code_station"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,32)"ALENYA"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,32)"ALENYA"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\add code station.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load fact table trait\add code station.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\add code station.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\add code station.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\add code station.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\add code station.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\dim culture"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="dim culture"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_CULTURE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_CULTURE]) [refTable]
+where [refTable].[code_culture] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_culture" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_culture" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[culture]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\dim culture.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche].Columns[culture]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="culture"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[culture]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_culture</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]"
+                      name="id_culture"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_culture</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim culture.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim culture.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\dim pesticide"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="dim pesticide"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_PESTICIDE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_PESTICIDE]) [refTable]
+where [refTable].[code_produit] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_pesticide" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_produit" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[produit]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\dim pesticide.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche].Columns[produit]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="produit"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[produit]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_produit</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche avec correspondance].Columns[id_pesticide]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche avec correspondance].Columns[id_pesticide]"
+                      name="id_pesticide"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_pesticide</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim pesticide.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim pesticide.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim pesticide.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\dim pesticide.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim pesticide.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\dim temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="dim temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_TEMPS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_TEMPS]) [refTable]
+where [refTable].[date_complete] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="date_complete" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="jour" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="mois" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="trimestre" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="annee" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[date_application]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\dim temps.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche].Columns[date_application]"
+                      cachedDataType="dbDate"
+                      cachedName="date_application"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[date_application]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">date_complete</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      name="id_temps"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_temps</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\dim unite suivi"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="dim unite suivi"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_UNITE_SUIVI]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_UNITE_SUIVI]) [refTable]
+where [refTable].[code_bloc] = ? and [refTable].[code_station] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_station" dataType="DT_WSTR" length="32" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_bloc" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[bloc]};#{Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée].Columns[code_station]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\dim unite suivi.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche].Columns[code_station]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="code_station"
+                      lineageId="Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée].Columns[code_station]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_station</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche].Columns[bloc]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="bloc"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[bloc]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_bloc</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      name="id_unite_suivi"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_unite_suivi</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\dim unite suivi.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\fact table no dup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="fact table no dup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[FACT_TRAITEMENT]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[FACT_TRAITEMENT]) [refTable]
+where [refTable].[id_lot] = ? and [refTable].[id_ligne_brute] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_traitement" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_culture" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_pesticide" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="cible" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="quantite_source" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="unite_source" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="dose_kg_ha" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="cout_intrant_eur_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="cout_main_oeuvre_eur_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="id_lot" dataType="DT_WSTR" length="38" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_ligne_brute" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]};#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\fact table no dup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_lot</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_ligne_brute</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\fact table no dup.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\fact table no dup.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\fact table no dup.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\fact table no dup.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\fact table no dup.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\fact table no dup.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\fact table no dup.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\fact table trait dest"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="fact table trait dest"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dw].[FACT_TRAITEMENT]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\fact table trait dest.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[cible]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="cible"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cible]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cible]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[quantite_source]"
+                      cachedDataType="numeric"
+                      cachedName="quantite_source"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_source]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[quantite_source]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[unite_source]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="unite_source"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[unite_source]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[unite_source]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[dose_kg_ha]"
+                      cachedDataType="numeric"
+                      cachedName="dose_kg_ha"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[dose_kg_ha]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[cout_intrant_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_intrant_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_intrant_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_main_oeuvre_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_temps]"
+                      cachedDataType="i4"
+                      cachedName="id_temps"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      lineageId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_unite_suivi]"
+                      cachedDataType="i4"
+                      cachedName="id_unite_suivi"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      lineageId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_culture]"
+                      cachedDataType="i4"
+                      cachedName="id_culture"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_culture]"
+                      lineageId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche avec correspondance].Columns[id_culture]" />
+                    <inputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].Columns[id_pesticide]"
+                      cachedDataType="i4"
+                      cachedName="id_pesticide"
+                      externalMetadataColumnId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_pesticide]"
+                      lineageId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche avec correspondance].Columns[id_pesticide]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_traitement]"
+                      dataType="i8"
+                      name="id_traitement" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      dataType="i4"
+                      name="id_temps" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      dataType="i4"
+                      name="id_unite_suivi" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_culture]"
+                      dataType="i4"
+                      name="id_culture" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_pesticide]"
+                      dataType="i4"
+                      name="id_pesticide" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      name="cible" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_source]"
+                      dataType="numeric"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      name="unite_source" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      dataType="numeric"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\fact table trait dest.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\fact table trait dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\fact table trait dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\fact table trait dest.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\load trait nett table"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="load trait nett table"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[TraitementsNettoyes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact table trait\load trait nett table.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      length="38"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      name="id_lot"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[date_application]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[date_application]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[date_application]"
+                      name="date_application"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[bloc]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[bloc]"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[bloc]"
+                      name="bloc"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[culture]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[culture]"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[culture]"
+                      name="culture"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[produit]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[produit]"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[produit]"
+                      name="produit"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cible]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cible]"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cible]"
+                      name="cible"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[quantite_source]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[quantite_source]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[quantite_source]"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[unite_source]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[unite_source]"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[unite_source]"
+                      name="unite_source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[dose_kg_ha]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[dose_kg_ha]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[dose_kg_ha]"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_intrant_eur_m2]"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[date_application]"
+                      dataType="dbDate"
+                      name="date_application" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[bloc]"
+                      dataType="wstr"
+                      length="128"
+                      name="bloc" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[culture]"
+                      dataType="wstr"
+                      length="128"
+                      name="culture" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[produit]"
+                      dataType="wstr"
+                      length="128"
+                      name="produit" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      name="cible" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[quantite_source]"
+                      dataType="numeric"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      name="unite_source" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[dose_kg_ha]"
+                      dataType="numeric"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      name="id_lot" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[date_application]"
+                      dataType="dbDate"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[date_application]"
+                      name="date_application" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[bloc]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[bloc]"
+                      name="bloc" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[culture]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[culture]"
+                      name="culture" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[produit]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[produit]"
+                      name="produit" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cible]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cible]"
+                      name="cible" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[quantite_source]"
+                      dataType="numeric"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[quantite_source]"
+                      name="quantite_source"
+                      precision="18"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[unite_source]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[unite_source]"
+                      name="unite_source" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[dose_kg_ha]"
+                      dataType="numeric"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[dose_kg_ha]"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_intrant_eur_m2]"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact table trait\verify id lot"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="verify id lot"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact table trait\verify id lot.Outputs[LotValide]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="LotValide"
+                  synchronousInputId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB].Columns[id_lot]} == @[User::IdLotBrut]</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">id_lot == @[User::IdLotBrut]</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\verify id lot.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact table trait\verify id lot.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact table trait\verify id lot.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\verify id lot.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact table trait\verify id lot.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact table trait\verify id lot.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load fact table trait.Paths[LotValide]"
+              endId="Package\load fact table trait\add code station.Inputs[Entrée de colonne dérivée]"
+              name="LotValide"
+              startId="Package\load fact table trait\verify id lot.Outputs[LotValide]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de colonne dérivée]"
+              endId="Package\load fact table trait\dim temps.Inputs[Entrée de recherche]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load fact table trait\add code station.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\load fact table trait\dim unite suivi.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact table trait\dim temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\load fact table trait\dim culture.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact table trait\dim unite suivi.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\load fact table trait\dim pesticide.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact table trait\dim culture.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de recherche avec correspondance3]"
+              endId="Package\load fact table trait\fact table no dup.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact table trait\dim pesticide.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\load fact table trait\fact table trait dest.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\load fact table trait\fact table no dup.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\load fact table trait.Paths[Sortie de source OLE DB]"
+              endId="Package\load fact table trait\verify id lot.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source OLE DB"
+              startId="Package\load fact table trait\load trait nett table.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="164.5,42"
+          Id="Package\load fact table trait"
+          TopLeft="99,94.7916661958314" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load fact table trait">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="165,42"
+          Id="Package\load fact table trait\load trait nett table"
+          TopLeft="131,178.749999112139" />
+        <NodeLayout
+          Size="129,42"
+          Id="Package\load fact table trait\verify id lot"
+          TopLeft="355,180.374999104068" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de source OLE DB]"
+          TopLeft="296,200.562499108103">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="59,0"
+              Start="0,0"
+              End="51.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="51.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156,42"
+          Id="Package\load fact table trait\add code station"
+          TopLeft="562.5,177.12499912021" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[LotValide]"
+          TopLeft="484,199.749999112139">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="78.5,0"
+              Start="0,0"
+              End="71,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="71,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="14.82865234375,5,41.3426953125,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="127.5,42"
+          Id="Package\load fact table trait\dim temps"
+          TopLeft="573.5,87.749999564141" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de colonne dérivée]"
+          TopLeft="638.875,177.12499912021">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-47.3749995560696"
+              Start="0,0"
+              End="0,-39.8749995560696">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-39.8749995560696" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145.5,42"
+          Id="Package\load fact table trait\dim unite suivi"
+          TopLeft="566.5,4.87499997578558" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="638.25,87.749999564141">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-40.8749995883555"
+              Start="0,0"
+              End="0,-33.3749995883555">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-33.3749995883555" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,-22.4921872941777,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130.5,42"
+          Id="Package\load fact table trait\dim culture"
+          TopLeft="356,4.87499997578562" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="566.5,25.8749999757856">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-80,0"
+              Start="0,0"
+              End="-72.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-72.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-127.92701171875,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="140.5,42"
+          Id="Package\load fact table trait\dim pesticide"
+          TopLeft="356.5,95.8749995237837" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="424,46.8749999757856">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.9999995479981"
+              Start="0,0"
+              End="0,41.4999995479981">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.4999995479981" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,14.9453122739991,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.5,42"
+          Id="Package\load fact table trait\fact table no dup"
+          TopLeft="139.5,94.7916661958314" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de recherche avec correspondance3]"
+          TopLeft="356.5,116.333332859808">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-60.5,0"
+              Start="0,0"
+              End="-53,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-53,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-118.17701171875,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164.5,42"
+          Id="Package\load fact table trait\fact table trait dest"
+          TopLeft="138,2.16666665590472" />
+        <EdgeLayout
+          Id="Package\load fact table trait.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="219,94.7916661958314">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-50.6249995399266"
+              Start="0,0"
+              End="0,-43.1249995399266">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-43.1249995399266" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.50201171875,-27.3671872699633,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\load trait nett table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\dim temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_TEMPS]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\dim unite suivi">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_UNITE_SUIVI]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\dim culture">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_CULTURE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\dim pesticide">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_PESTICIDE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\fact table no dup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[FACT_TRAITEMENT]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact table trait\fact table trait dest">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

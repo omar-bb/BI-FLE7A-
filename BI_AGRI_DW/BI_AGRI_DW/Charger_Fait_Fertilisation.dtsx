@@ -1,0 +1,2298 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/6/2026 7:37:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="OMARBENBRAHD7F9"
+  DTS:CreatorName="OMARBENBRAHD7F9\omarbenbrahim"
+  DTS:DTSID="{193256CE-30B0-4E77-BEB8-A76C97A1BDEF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{861B9A44-7A74-4C91-8331-974AA3EA1D41}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E43C3397-4A63-4990-8EB2-7716B33FCC8F}"
+      DTS:ObjectName="localhost.BI_AGRI_DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI_AGRI_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{E43C3397-4A63-4990-8EB2-7716B33FCC8F}localhost.BI_AGRI_DW;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{02DE1876-67C2-425A-9CC9-8A8CD029F70F}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLotPratiques">
+      <DTS:VariableValue
+        DTS:DataType="8">{5F5BFA38-838D-4D00-B7E1-39E68FCDDE26}</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\load fact fertilisation"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{50415A4D-04AF-4CF4-9EB1-7663FC311605}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load fact fertilisation"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load fact fertilisation\col deriv"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="col deriv"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée].Columns[DATE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="DATE"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée].Columns[INPUT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_apport]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_apport]"
+                      name="date_apport"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_DBDATE)([SUBSTRING](#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]},7,4) + "-" + [SUBSTRING](#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]},4,2) + "-" + [SUBSTRING](#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]},1,2))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBDATE)(SUBSTRING(DATE,7,4) + "-" + SUBSTRING(DATE,4,2) + "-" + SUBSTRING(DATE,1,2))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="32"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]"
+                      name="code_station"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,32)"ALENYA"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,32)"ALENYA"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_engrais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_engrais]"
+                      name="code_engrais"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,128)[TRIM](#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,128)TRIM(INPUT)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\col deriv.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\cond split"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="cond split"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel].Columns[INTERVENTION]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INTERVENTION"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INTERVENTION]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel].Columns[AMOUNT_UNIT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="AMOUNT_UNIT"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT_UNIT]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel].Columns[PRICE_UNIT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="PRICE_UNIT"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[PRICE_UNIT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\cond split.Outputs[ApportValide]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ApportValide"
+                  synchronousInputId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]} == @[User::IdLotPratiques] &amp;&amp; #{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INTERVENTION]} == "fertilizing" &amp;&amp; #{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT_UNIT]} == "g/m²" &amp;&amp; #{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[PRICE_UNIT]} == "€/g"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">id_lot == @[User::IdLotPratiques] &amp;&amp; INTERVENTION == "fertilizing" &amp;&amp; AMOUNT_UNIT == "g/m²" &amp;&amp; PRICE_UNIT == "€/g"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\cond split.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\cond split.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\conv data"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              localeId="1033"
+              name="conv data"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données].Columns[AMOUNT]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="AMOUNT"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données].Columns[INPUT_UNIT_PRICE]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT_UNIT_PRICE"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_UNIT_PRICE]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données].Columns[INPUT_COST]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="INPUT_COST"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_COST]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données].Columns[LABOR_COST]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="LABOR_COST"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[LABOR_COST]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[quantite_g_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[quantite_g_m2]"
+                      name="quantite_g_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[prix_intrant_eur_g]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[prix_intrant_eur_g]"
+                      name="prix_intrant_eur_g"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_UNIT_PRICE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_COST]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[LABOR_COST]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\conv data.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\conv quant"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              localeId="1033"
+              name="conv quant"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\conv quant.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\conv quant.Inputs[Entrée de colonne dérivée].Columns[quantite_g_m2]"
+                      cachedDataType="numeric"
+                      cachedName="quantite_g_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[quantite_g_m2]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\conv quant.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\load fact fertilisation\conv quant.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv quant.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\load fact fertilisation\conv quant.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_NUMERIC,18,9)(#{Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[quantite_g_m2]} * 10)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,18,9)(quantite_g_m2 * 10)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\conv quant.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\load fact fertilisation\conv quant.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv quant.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\conv quant.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\conv quant.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\conv quant.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\fact fertilisation"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="fact fertilisation"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dw].[FACT_FERTILISATION]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\fact fertilisation.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[quantite_g_m2]"
+                      cachedDataType="numeric"
+                      cachedName="quantite_g_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_g_m2]"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[quantite_g_m2]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[prix_intrant_eur_g]"
+                      cachedDataType="numeric"
+                      cachedName="prix_intrant_eur_g"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[prix_intrant_eur_g]"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[prix_intrant_eur_g]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[cout_intrant_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_intrant_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_intrant_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[cout_main_oeuvre_eur_m2]"
+                      cachedDataType="numeric"
+                      cachedName="cout_main_oeuvre_eur_m2"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      lineageId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données].Columns[cout_main_oeuvre_eur_m2]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[dose_kg_ha]"
+                      cachedDataType="numeric"
+                      cachedName="dose_kg_ha"
+                      cachedPrecision="18"
+                      cachedScale="9"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      lineageId="Package\load fact fertilisation\conv quant.Outputs[Sortie de colonne dérivée].Columns[dose_kg_ha]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[id_temps]"
+                      cachedDataType="i4"
+                      cachedName="id_temps"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      lineageId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[id_unite_suivi]"
+                      cachedDataType="i4"
+                      cachedName="id_unite_suivi"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      lineageId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]" />
+                    <inputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].Columns[id_engrais]"
+                      cachedDataType="i4"
+                      cachedName="id_engrais"
+                      externalMetadataColumnId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_engrais]"
+                      lineageId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche avec correspondance].Columns[id_engrais]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_temps]"
+                      dataType="i4"
+                      name="id_temps" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_unite_suivi]"
+                      dataType="i4"
+                      name="id_unite_suivi" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[id_engrais]"
+                      dataType="i4"
+                      name="id_engrais" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[quantite_g_m2]"
+                      dataType="numeric"
+                      name="quantite_g_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[dose_kg_ha]"
+                      dataType="numeric"
+                      name="dose_kg_ha"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[prix_intrant_eur_g]"
+                      dataType="numeric"
+                      name="prix_intrant_eur_g"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_intrant_eur_m2]"
+                      dataType="numeric"
+                      name="cout_intrant_eur_m2"
+                      precision="18"
+                      scale="9" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB].ExternalColumns[cout_main_oeuvre_eur_m2]"
+                      dataType="numeric"
+                      name="cout_main_oeuvre_eur_m2"
+                      precision="18"
+                      scale="9" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\fact fertilisation.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\fact fertilisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\fact fertilisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\fact fertilisation.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\lookup dim engrais"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim engrais"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_ENGRAIS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_ENGRAIS]) [refTable]
+where [refTable].[code_engrais] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_engrais" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_engrais" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_engrais]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\lookup dim engrais.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche].Columns[code_engrais]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="code_engrais"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_engrais]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_engrais</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche avec correspondance].Columns[id_engrais]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche avec correspondance].Columns[id_engrais]"
+                      name="id_engrais"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_engrais</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\lookup dim temps"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim temps"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_TEMPS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_TEMPS]) [refTable]
+where [refTable].[date_complete] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="date_complete" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="jour" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="mois" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="trimestre" dataType="DT_UI1" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="annee" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_apport]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\lookup dim temps.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche].Columns[date_apport]"
+                      cachedDataType="dbDate"
+                      cachedName="date_apport"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[date_apport]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">date_complete</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche avec correspondance].Columns[id_temps]"
+                      name="id_temps"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_temps</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\lookup dim unite suiv"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="lookup dim unite suiv"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[DIM_UNITE_SUIVI]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[DIM_UNITE_SUIVI]) [refTable]
+where [refTable].[code_bloc] = ? and [refTable].[code_station] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_station" dataType="DT_WSTR" length="32" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="code_bloc" dataType="DT_WSTR" length="128" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[BLOCK]};#{Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\lookup dim unite suiv.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche].Columns[code_station]"
+                      cachedDataType="wstr"
+                      cachedLength="32"
+                      cachedName="code_station"
+                      lineageId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée].Columns[code_station]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_station</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche].Columns[BLOCK]"
+                      cachedDataType="wstr"
+                      cachedLength="128"
+                      cachedName="BLOCK"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[BLOCK]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_bloc</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche avec correspondance].Columns[id_unite_suivi]"
+                      name="id_unite_suivi"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">id_unite_suivi</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\no dup lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="no dup lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dw].[FACT_FERTILISATION]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dw].[FACT_FERTILISATION]) [refTable]
+where [refTable].[id_ligne_brute] = ? and [refTable].[id_lot] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="id_lot" dataType="DT_WSTR" length="38" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_ligne_brute" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_temps" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_unite_suivi" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_engrais" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="quantite_g_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="dose_kg_ha" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="prix_intrant_eur_g" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="cout_intrant_eur_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;referenceColumn name="cout_main_oeuvre_eur_m2" dataType="DT_NUMERIC" length="0" precision="18" scale="9" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]};#{Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\no dup lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche].Columns[id_ligne_brute]"
+                      cachedDataType="i8"
+                      cachedName="id_ligne_brute"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_ligne_brute</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche].Columns[id_lot]"
+                      cachedDataType="wstr"
+                      cachedLength="38"
+                      cachedName="id_lot"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">id_lot</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load fact fertilisation\pratique brutes source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="pratique brutes source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[stg].[PratiquesBrutes]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load fact fertilisation\pratique brutes source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.BI_AGRI_DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      length="38"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[id_lot]"
+                      name="id_lot"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[DATE]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[DATE]"
+                      name="DATE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[BLOCK]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[BLOCK]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[BLOCK]"
+                      name="BLOCK"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INTERVENTION]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INTERVENTION]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INTERVENTION]"
+                      name="INTERVENTION"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT]"
+                      name="INPUT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[AMOUNT]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT]"
+                      name="AMOUNT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[AMOUNT_UNIT]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[AMOUNT_UNIT]"
+                      name="AMOUNT_UNIT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT_UNIT_PRICE]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_UNIT_PRICE]"
+                      name="INPUT_UNIT_PRICE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[PRICE_UNIT]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[PRICE_UNIT]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[PRICE_UNIT]"
+                      name="PRICE_UNIT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_COST]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT_COST]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[INPUT_COST]"
+                      name="INPUT_COST"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[LABOR_COST]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[LABOR_COST]"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].Columns[LABOR_COST]"
+                      name="LABOR_COST"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[id_ligne_brute]"
+                      dataType="i8"
+                      name="id_ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      name="id_lot" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[charge_utc]"
+                      dataType="dbTimeStamp2"
+                      name="charge_utc"
+                      scale="3" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      name="DATE" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[YEAR]"
+                      dataType="wstr"
+                      length="128"
+                      name="YEAR" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[WEEK]"
+                      dataType="wstr"
+                      length="128"
+                      name="WEEK" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[DAP]"
+                      dataType="wstr"
+                      length="128"
+                      name="DAP" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      name="BLOCK" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[TREATMENT]"
+                      dataType="wstr"
+                      length="128"
+                      name="TREATMENT" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[CONTROL]"
+                      dataType="wstr"
+                      length="128"
+                      name="CONTROL" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[BASIL]"
+                      dataType="wstr"
+                      length="128"
+                      name="BASIL" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[PARSLEY]"
+                      dataType="wstr"
+                      length="128"
+                      name="PARSLEY" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[LETTUCE]"
+                      dataType="wstr"
+                      length="128"
+                      name="LETTUCE" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[ONION]"
+                      dataType="wstr"
+                      length="128"
+                      name="ONION" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[FRENCH_BEAN]"
+                      dataType="wstr"
+                      length="128"
+                      name="FRENCH_BEAN" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[CROP]"
+                      dataType="wstr"
+                      length="128"
+                      name="CROP" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INTERVENTION]"
+                      dataType="wstr"
+                      length="128"
+                      name="INTERVENTION" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[AMOUNT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="AMOUNT_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_UNIT_PRICE" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[PRICE_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      name="PRICE_UNIT" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[INPUT_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="INPUT_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[PEST_TARGETED]"
+                      dataType="wstr"
+                      length="128"
+                      name="PEST_TARGETED" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[WORKING_TIME]"
+                      dataType="wstr"
+                      length="128"
+                      name="WORKING_TIME" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[HOURLY_LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="HOURLY_LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      name="LABOR_COST" />
+                    <externalMetadataColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB].ExternalColumns[DETAILS]"
+                      dataType="wstr"
+                      length="128"
+                      name="DETAILS" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      dataType="i8"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_ligne_brute]"
+                      name="id_ligne_brute" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      dataType="wstr"
+                      length="38"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[id_lot]"
+                      name="id_lot" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE]"
+                      name="DATE" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[BLOCK]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[BLOCK]"
+                      name="BLOCK" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INTERVENTION]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INTERVENTION]"
+                      name="INTERVENTION" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT]"
+                      name="INPUT" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[AMOUNT]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[AMOUNT]"
+                      name="AMOUNT" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[AMOUNT_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[AMOUNT_UNIT]"
+                      name="AMOUNT_UNIT" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT_UNIT_PRICE]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT_UNIT_PRICE]"
+                      name="INPUT_UNIT_PRICE" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[PRICE_UNIT]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[PRICE_UNIT]"
+                      name="PRICE_UNIT" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT_COST]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[INPUT_COST]"
+                      name="INPUT_COST" />
+                    <outputColumn
+                      refId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[LABOR_COST]"
+                      dataType="wstr"
+                      length="128"
+                      lineageId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie d'erreur de source OLE DB].Columns[LABOR_COST]"
+                      name="LABOR_COST" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load fact fertilisation.Paths[ApportValide]"
+              endId="Package\load fact fertilisation\col deriv.Inputs[Entrée de colonne dérivée]"
+              name="ApportValide"
+              startId="Package\load fact fertilisation\cond split.Outputs[ApportValide]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de colonne dérivée]"
+              endId="Package\load fact fertilisation\conv data.Inputs[Entrée de conversion de données]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load fact fertilisation\col deriv.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de colonne dérivée1]"
+              endId="Package\load fact fertilisation\lookup dim temps.Inputs[Entrée de recherche]"
+              name="Sortie de colonne dérivée"
+              startId="Package\load fact fertilisation\conv quant.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de conversion de données]"
+              endId="Package\load fact fertilisation\conv quant.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de conversion de données"
+              startId="Package\load fact fertilisation\conv data.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\load fact fertilisation\lookup dim unite suiv.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact fertilisation\lookup dim temps.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\load fact fertilisation\lookup dim engrais.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact fertilisation\lookup dim unite suiv.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\load fact fertilisation\no dup lookup.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\load fact fertilisation\lookup dim engrais.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\load fact fertilisation\fact fertilisation.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\load fact fertilisation\no dup lookup.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\load fact fertilisation.Paths[Sortie de source OLE DB]"
+              endId="Package\load fact fertilisation\cond split.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source OLE DB"
+              startId="Package\load fact fertilisation\pratique brutes source.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="172,42"
+          Id="Package\load fact fertilisation"
+          TopLeft="220.5,81.7916662604031" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load fact fertilisation">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="183.5,42"
+          Id="Package\load fact fertilisation\pratique brutes source"
+          TopLeft="126,167.613214671476" />
+        <NodeLayout
+          Size="123.5,42"
+          Id="Package\load fact fertilisation\cond split"
+          TopLeft="397,174.654881303166" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de source OLE DB]"
+          TopLeft="309.5,192.134047987321">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.5,0"
+              Start="0,0"
+              End="80,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="80,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="118,42"
+          Id="Package\load fact fertilisation\col deriv"
+          TopLeft="605.5,172.488214647261" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[ApportValide]"
+          TopLeft="520.5,194.571547975214">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="85,0"
+              Start="0,0"
+              End="77.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="77.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="9.8455859375,5,57.808828125,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="124.5,42"
+          Id="Package\load fact fertilisation\conv data"
+          TopLeft="601,85.8215484110728" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de colonne dérivée]"
+          TopLeft="663.875,172.488214647261">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-44.6666662361887"
+              Start="0,0"
+              End="0,-37.1666662361887">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-37.1666662361887" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="130,42"
+          Id="Package\load fact fertilisation\conv quant"
+          TopLeft="382.5,91.2382150508346" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de conversion de données]"
+          TopLeft="601,109.529881730954">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-88.5,0"
+              Start="0,0"
+              End="-81,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-81,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="161,42"
+          Id="Package\load fact fertilisation\lookup dim temps"
+          TopLeft="180.5,86.3632150750489" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de colonne dérivée1]"
+          TopLeft="382.5,109.800715062942">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-41,0"
+              Start="0,0"
+              End="-33.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-33.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\load fact fertilisation\lookup dim unite suiv"
+          TopLeft="169.722222222222,0.473484861937287" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="259.611111111111,86.3632150750489">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-43.8897302131117"
+              Start="0,0"
+              End="0,-36.3897302131117">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-36.3897302131117" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,-23.9995526065558,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="167,42"
+          Id="Package\load fact fertilisation\lookup dim engrais"
+          TopLeft="392.777777777778,0.601851848862417" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="346.722222222222,21.5376683553999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.0555555555557,0"
+              Start="0,0"
+              End="38.5555555555557,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="38.5555555555557,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-72.3992339409722,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="145,42"
+          Id="Package\load fact fertilisation\no dup lookup"
+          TopLeft="598.888888888889,4.21296294203694" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="559.777777777778,23.4074073954497">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="39.1111111111111,0"
+              Start="0,0"
+              End="31.6111111111111,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="31.6111111111111,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-75.8714561631945,5,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="149,42"
+          Id="Package\load fact fertilisation\fact fertilisation"
+          TopLeft="770,83.6574069918766" />
+        <EdgeLayout
+          Id="Package\load fact fertilisation.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="671.388888888889,46.2129629420369">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="173.111111111111,37.4444440498396"
+              Start="0,0"
+              End="173.111111111111,29.9444440498396">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.7222220249198" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.7222220249198"
+                    Point2="0,18.7222220249198"
+                    Point3="4,18.7222220249198" />
+                  <mssgle:LineSegment
+                    End="169.111111111111,18.7222220249198" />
+                  <mssgle:CubicBezierSegment
+                    Point1="169.111111111111,18.7222220249198"
+                    Point2="173.111111111111,18.7222220249198"
+                    Point3="173.111111111111,22.7222220249198" />
+                  <mssgle:LineSegment
+                    End="173.111111111111,29.9444440498396" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-4.94645616319447,23.7222220249198,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\pratique brutes source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\lookup dim temps">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_TEMPS]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\lookup dim unite suiv">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_UNITE_SUIVI]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\lookup dim engrais">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[DIM_ENGRAIS]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\no dup lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dw].[FACT_FERTILISATION]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\load fact fertilisation\fact fertilisation">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

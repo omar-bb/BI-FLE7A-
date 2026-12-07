@@ -1,0 +1,251 @@
+﻿SPREADSHEET_TAB;ELEMENT_NAME;DESCRIPTION;DATA_TYPE;ACCEPTED_VALUES;UNIT;DETAILS
+02_Cultural_practices_and_economic_costs;02_Cultural_practices_and_economic_costs;This sheet describes the cultural practices carried out in all treatments and blocks with details on date, inputs (names, amount, unit price), working times, economic costs of inputs and labor. Each line corresponds to a cultural practice carried out for at least one treatment.;na;na;na;na
+02_Cultural_practices_and_economic_costs;DATE;the date on which the practice was carried out;date;[17/03/2021, 06/10/2022];DD/MM/YYYY;Recorded
+02_Cultural_practices_and_economic_costs;YEAR;the year on which the practice was carried out;numeric, integer;2021|2022;YYYY;Recorded
+02_Cultural_practices_and_economic_costs;WEEK;the week number on which the practice was carried out;numeric, integer;[11, 40];unitless;Recorded
+02_Cultural_practices_and_economic_costs;DAP;the number of days after planting at the end of which the practice was carried out;numeric, integer;[-5, 196];days;calculated (=DATE- planting date)
+02_Cultural_practices_and_economic_costs;BLOCK;the name of the block concerned by the practice described;text;I|II|III;unitless;Recorded
+02_Cultural_practices_and_economic_costs;TREATMENT;the treatment(s) concerned by the practice ;text;all|basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+02_Cultural_practices_and_economic_costs;CONTROL;variable used for fitlering practices carried out in the control treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;BASIL;variable used for fitlering practices carried out in the basil treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;PARSLEY;variable used for fitlering practices carried out in the parsley treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;LETTUCE;variable used for fitlering practices carried out in the lettuce treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;ONION;variable used for fitlering practices carried out in the onion treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;FRENCH_BEAN;variable used for fitlering practices carried out in the french_bean treatment;text;x;unitless;Recorded
+02_Cultural_practices_and_economic_costs;CROP;the crop(s) concerned by the practice described;text;all|basil|french_bean|lettuce|onion|parsley|sweet_pepper;unitless;Recorded
+02_Cultural_practices_and_economic_costs;INTERVENTION;the name of the practice;text;mulching_rows |irrigation|fertilizing|soil_tillage|planting|pruning_and_trellising|macro-organisms_release|weeding|harvesting|pesticide_application|shading_paint|pollination|plant_removal|climate_control|mulching_paths;unitless;Recorded
+02_Cultural_practices_and_economic_costs;INPUT;the name of the input applied;text;perforated_black_plastic_mulch|drip_line|orgaliz_cv_7-4-11+2mgo|potassium_sulfate|basil_seedlings|french_bean_seedlings|lettuce_seedlings|onion_seedlings|parsley_seedlings|sweet_pepper_seedlings|wooden_posts|aphidius_colemani|dipel_df|ombraflex|bumblebee_hive|sluxx_hp|xentari|woven_plastic_mulch|orgaline_12-0-0|delfin|heliosoufre_s;unitless;Recorded
+02_Cultural_practices_and_economic_costs;AMOUNT;the amount of input applied;numeric;[0.0025,237];unitless;Recorded
+02_Cultural_practices_and_economic_costs;AMOUNT_UNIT;the unit of the amount of the input applied per unit of area;text;linear_meter/m²|g/m²|plant/m²|unit/m²|individual/m²;unitless;Recorded
+02_Cultural_practices_and_economic_costs;INPUT_UNIT_PRICE;the unit price excluding taxes of the input ;numeric;[0.000581,58.5];Depending on input;Recorded
+02_Cultural_practices_and_economic_costs;PRICE_UNIT;the unit of the unit price of the input applied;text;€/linear_meter|€/g|€/plant|€/unit|€/individual|;unitless;Recorded
+02_Cultural_practices_and_economic_costs;INPUT_COST;the cost excluding taxes of the input applied per unit of area;numeric;[0.002542,2.53];€.m-2;Calculated (=AMOUNT*INPUT_UNIT_PRICE)
+02_Cultural_practices_and_economic_costs;PEST_TARGETED;the pest targeted by the input used for crop protection;text;aphids|caterpillars|snails_and_slugs|powdery_mildew;unitless;Recorded
+02_Cultural_practices_and_economic_costs;WORKING_TIME;the working time spend on carrying out the practice;numeric;[0-0.111111111];h.m-2;Recorded
+02_Cultural_practices_and_economic_costs;HOURLY_LABOR_COST;the hourly labor cost used to calculate the labor cost;numeric;12,89;€.h-1;Recorded
+02_Cultural_practices_and_economic_costs;LABOR_COST;the cost of the working time spent on carrying out the practice per unit of area;numeric;[0,1.432222222];€.m-2;Calculated (=WORKING_TIME*HOURLY_LABOR_COST)
+02_Cultural_practices_and_economic_costs;DETAILS;details on the practice carried out;text;na;unitless;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;This sheet includes raw data of nitrate concentration dynamics in soil and of sweet pepper petiole sap in all blocks and treatments. ;na;na;na;na
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;DATE;the date of sampling;date;[24/03/2021, 29/09/2022];DD/MM/YYYY;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;YEAR;the year of sampling;numeric, integer;2021|2022;YYYY;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;WEEK;the week number of sampling;numeric, integer;[10, 39];unitless;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;DAP;the number of days after planting at the end of which the soil or petiole were sampled;numeric, integer;[-11, 191];days;Calculated (=DATE- planting date)
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;BLOCK;the block in wich the soils or petioles were sampled;text;I|II|III;unitless;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;TREATMENT;the treatment in wich the soils or petioles were sampled;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;S_NC;the nitrate concentration in soil;numeric;[0,291];kg.ha-1;Analyzed with nitrate strip RQflex® 10 (Merck) corrected by the soil water content estimated through the soil core moisture // DESTRUCTIVE SUBPLOT //
+03_Nitrate_concentration_in_soil_and_petiole_sap_of_sweet_pepper;SP_NC;the nitrate concentration in petiole sap of sweet pepper;numeric;[1400,9775];mg.L-1;Analyzed with nitrate strip RQflex® 10 (Merck) // DESTRUCTIVE SUBPLOT //
+04_Irrigation_soil_water_tension_and_climatic_condition;04_Irrigation_soil_water_tension_and_climatic_condition;This sheet includes synthetized daily data on water amounts provided by trickle and sprinkler in each block, potential evapotranspiration and average of soil water tension for each watermark sensor allocated in the different treatments and blocks. Data also include minimal, maximal and average values of relative humidity as well as soil and air temperature during daytime and nighttime and over 24 h in each block;na;na;na;na
+04_Irrigation_soil_water_tension_and_climatic_condition;DATE;the date of data measurement;date;[24/03/2021, 29/09/2022];DD/MM/YYYY;Recorded
+04_Irrigation_soil_water_tension_and_climatic_condition;YEAR;the year of data measurement;numeric, integer;2021|2022;YYYY;Recorded
+04_Irrigation_soil_water_tension_and_climatic_condition;WEEK;the week number of data measurement;numeric, integer;[12, 39];unitless;Recorded
+04_Irrigation_soil_water_tension_and_climatic_condition;DAP;the number of days after planting at the end of which the data were measured;numeric, integer;[0, 191];days;calculated (=DATE- planting date)
+04_Irrigation_soil_water_tension_and_climatic_condition;"SIA_""block""";"the daily amount of water provided by sprinkler in the block ""block"", 3 variables";numeric;[0,30.1];L.m-2;Measured with pump meters // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"TIA_""block""";"the daily amount of water provided by trickle in the block ""block"", 3 variables";numeric;[0,16.9];L.m-2;Measured with pump meters // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;PET;the daily potential evapo-transpiration;numeric;[0.55,6.16];L.m-2;Calculated (method, formule) // EXPERIMENTAL STATION //
+04_Irrigation_soil_water_tension_and_climatic_condition;"SWT_""treatment""_""block""_""rep""";"the mean of the soil water tension over 24 h measured by the tensiometer n° ""rep"" placed in the treatment ""treatment"" of the block ""block"" ";numeric;[0,239];kPa;Measured with Watermarks® tensiometer sensors // DESTRUCTIVE SUBPLOT //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MIN_ST_""block""";"the daytime minimum soil temperature  in the block ""block""";numeric;[2.1,27..4];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MAX_ST_""block""";"the daytime maximum soil temperature in the block ""block""";numeric;[16.7,45.2];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_AV_ST_""block""";"the daytime average soil temperature in the block ""block""";numeric;[15.8,30];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MIN_ST_""block""";"the nighttime minimum soil temperature in the block ""block""";numeric;[4.7,28.9];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MAX_ST_""block""";"the nighttime maximum soil temperature in the block ""block""";numeric;[15,29.5];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_AV_ST_""block""";"the nighttime average soil temperature in the block ""block""";numeric;[8,28.9];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"AV_ST_""block""";"the average soil temperature over 24h in the block ""block""";numeric;[15.4,28.5];°C;Measured with PT 1000 type temperature sensors, the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MIN_AT_""block""";"the daytime minimum air temperature in the block ""block""";numeric;[2,24.7];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MAX_AT_""block""";"the daytime maximum air temperature in the block ""block""";numeric;[17,43.4];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_AV_AT_""block""";"the daytime average air temperature in the block ""block""";numeric;[14.1,35.6];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MIN_AT_""block""";"the nighttime minimum air temperature in the block ""block""";numeric;[1.8,24.7];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MAX_AT_""block""";"the nighttime maximum air temperature in the block ""block""";numeric;[10.3,31.4];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_AV_AT_""block""";"the nighttime average air temperature in the block ""block""";numeric;[4.8,27.1];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"AV_AT_""block""";"the average air temperature over 24h in the block ""block""";numeric;[10.8,31.5];°C;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MIN_RH _""block""";"the daytime minimum relative humidity in the block ""block""";numeric;[0.1,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_MAX_RH_""block""";"the daytime maximum relative humidity in the block ""block""";numeric;[41.2,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"D_AV_RH_""block""";"the daytime average relative humidity in the block ""block""";numeric;[16.3,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MIN_RH_""block""";"the nighttime minimum relative humidity in the block ""block""";numeric;[12.2,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_MAX_RH_""block""";"the nighttime maximum relative humidity in the block ""block""";numeric;[47.9,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"N_AV_RH_""block""";"the nighttime average relative humidity in the block ""block""";numeric;[38.8,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+04_Irrigation_soil_water_tension_and_climatic_condition;"AV_RH_""block""";"the average relative humidity over 24h in the block ""block""";numeric;[31.8,100];%;Measured with thermo-hygrometer sensors EE08 (E+E Elektronik), the records are compiled by a xxx logger // BLOCK //
+05_Sweet_pepper_growth;05_Sweet_pepper_growth;This sheet includes raw data on the dynamics of sweet pepper stem diameter and plant height in all blocks and for all treatments. ;na;na;na;na
+05_Sweet_pepper_growth;DATE;the date of plant measurement;date;[26/03/2021,09/09/2022];DD/MM/YYYY;Recorded
+05_Sweet_pepper_growth;YEAR;the year of plant measurement;numeric, integer;2021|2022;YYYY;Recorded
+05_Sweet_pepper_growth;WEEK;the week number of plant measurement;numeric, integer;[12,36];unitless;Recorded
+05_Sweet_pepper_growth;DAP;the number of days after planting at the end of which the plant was measured;numeric, integer;[2,171];days;Calculated (=DATE- planting date)
+05_Sweet_pepper_growth;BLOCK;the block in which the plant was measured;text;I|II|III;unitless;Recorded
+05_Sweet_pepper_growth;TREATMENT;the treatment in which the plant was measured;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+05_Sweet_pepper_growth;ROW;the row in which the plant was measured;text;A|B|C|D;unitless;Recorded
+05_Sweet_pepper_growth;PLANT_ID;the unique identifier of the plant measured;text;"""year""_""block""_""row""_""plant number on the row""";unitless;Recorded
+05_Sweet_pepper_growth;SP_SD;the sweet pepper stem diameter;numeric;[3.12,33.17];mm;Measured with electronic caliper (IP67, TESA) // AGRONOMIC SUBPLOT //
+05_Sweet_pepper_growth;SP_PH;the sweet pepper plant height;numeric;[8,190];cm;Measured with a measuring tape // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;06_Dynamics_of_yield_economic_benefit_and_defect_incidence;This sheet includes raw data on the dynamics of marketable, unmarketable and residue yields for each crop species, year, block and treatment. This sheet also includes unit sales prices of products, the economic benefits and the rates of products with defects for 32 different kinds of defects. ;na;na;na;na
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;DATE;the date of harvest;date;[20/04/2021,26/09/2022];DD/MM/YYYY;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;YEAR;the year of the experiment;numeric, integer;2021|2022;YYYY;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;WEEK;the week number of harvest;numeric, integer;[16,39];unitless;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;DAP;the number of days after planting at the end of which the crop was harvested;numeric, integer;[27,188];days;Calculated (=DATE- planting date)
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BLOCK;the block concerned;text;I|II|III;unitless;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;TREATMENT;the treatment concerned;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;CROP;the crop concerned;text;basil|french_bean|lettuce|onion|parsley|sweet_pepper;unitless;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;MY;the marketable yield of the crop;numeric;[0,1.95];Kg.m-2;Measured, according to organic short supply chain standards // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;UNIT_PRICE;the unit sale price of the fresh product in the local organic short supply chain ;numeric;[3,22];€.kg-1;Recorded
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BENEFIT;the economic benefit of the crop;numeric;[0,12.41];€.m-2;calculated
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;UY;the unmarketable yield of the crop;numeric;[0,0.96];Kg.m-2;Measured, according to organic short supply chain standards // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;RY;the residue yield of the crop;numeric;[0,0.89];Kg.m-2;Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;NMP;the number of marketable products (no. Fruit for fruit for french_bean and sweet pepper, no. plant for lettuce and onion, no. plant * no. cut for basil and parsley);numeric;[0,100.58];no.m-2;Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;NUP;the number of unmarketable products (no. Fruit for fruit for french_bean and sweet pepper, no. plant for lettuce and onion, no. plant * no. cut for basil and parsley);numeric;[0,15.6];no.m-2;Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;IMMATURE;the rate of immature products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;DEFORMED;the rate of deformed products;numeric;[0,75];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;APHID;the rate of products with aphids;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BUG;the rate of products with bug damages;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BOLTED;the rate of bolted products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;WILTED;the rate of wilted products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;THRIPS;the rate of products with thrips damages;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;MOLLUSC;the rate of products with mollusc damages;numeric;[0,77.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BLOSSOM_AND_ROT;the rate of products with blossom and rot;numeric;[0,66.67];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;SUNBURNED;the rate of sunburned products;numeric;[0,85.71];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;CLICK_BEETLE;the rate of products with click beetle damages;numeric;[0,90];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;TIP_BURN;the rate of products with tip burn damages;numeric;[0,62.07];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;VIRUS;the rate of products with virus damages;numeric;[0,50];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;RODENT_BIRD;the rate of products with rodent or bird damages;numeric;[0,64.29];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;LEAF_MINER;the rate of products with leaf miner damages;numeric;[0,75];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;CORKY_MARK;the rate of products with corky marks;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;ROTTEN;the rate of rotten products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;CATERPILLAR;the rate of products with caterpillar damages;numeric;[0,69.44];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;DISCOLORED;the rate of discolored products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;RHIZOCTONIA;the rate of products with rhizoctonia damages;numeric;[0,54.55];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BOTRYTIS;the rate of products with botrytis damages;numeric;[0,41.67];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;POWDERY_MILDEW;the rate of products with powdery mildew damages;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;NECROSED;the rate of necrosed products;numeric;[0,57.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;OVER_RIPPED;the rate of over ripped products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;BROKEN;the rate of broken products;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;SCLEROTINIA;the rate of products with sclerotinia damages;numeric;[0,50];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;CRACKED;the rate of cracked products;numeric;[0,36.59];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;SPIDERMITE;the rate of products with spider mite damages;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;SOOTY_MOLD;the rate of products with sooty mold;numeric;[0,36.36];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;OTHER;the rate of products with other visual defects;numeric;[0,5.56];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;MILDEW;the rate of products with mildew damages;numeric;[0,11.11];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+06_Dynamics_of_yield_economic_benefit_and_defect_incidence;OFF_TYPE;the rate of off-type products;numeric;[0,2.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;This sheet includes synthetized data on cumulated marketable, unmarketable and residue yields for each crop cycle, block and treatment. This sheet also includes unit sales prices, economic benefits and the total rates of products with defects for 32 different kinds of defects.;na;na;na;na
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;YEAR;the year of the experiment;numeric, integer;2021|2022;YYYY;Recorded
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BLOCK;the block concerned;text;I|II|III;unitless;Recorded
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;TREATMENT;the treatment concerned;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;CROP;the crop concerned;text;basil|french_bean|lettuce|onion|parsley|sweet_pepper;unitless;Recorded
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;MY;the marketable yield of the crop;numeric;[0.34,5.38];Kg.m-2;Measured, according to organic short supply chain standards // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;UNIT_PRICE;the unit sale price of the fresh product in the local organic short supply chain ;numeric;[3,22];€.kg-1;Recorded
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BENEFIT;the economic benefit of the crop;numeric;[1.258,40.04];€.m-2;calculated
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;UY;the unmarketable yield of the crop;numeric;[0,2.83];Kg.m-2;Measured, according to organic short supply chain standards // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;RY;the residue yield of the crop;numeric;[0.06,0.89];Kg.m-2;Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;NMP;the number of marketable products (no. Fruit for fruit for french_bean and sweet pepper, no. plant for lettuce and onion, no. plant * no. cut for basil and parsley);numeric;[0.83,486.38];no.m-2;Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;NUP;the number of unmarketable products (no. Fruit for fruit for french_bean and sweet pepper, no. plant for lettuce and onion, no. plant * no. cut for basil and parsley);numeric;[0,30.98];no.m-2;Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;IMMATURE;the rate of immature products;numeric;[0,52.4];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;DEFORMED;the rate of deformed products;numeric;[0,31.7];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;APHID;the rate of products with aphids;numeric;[0,100];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BUG;the rate of products with bug damages;numeric;[0,28.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BOLTED;the rate of bolted products;numeric;[0,98];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;WILTED;the rate of wilted products;numeric;[0,27.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;THRIPS;the rate of products with thrips damages;numeric;[0,61.8];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;MOLLUSC;the rate of products with mollusc damages;numeric;[0,40.2];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BLOSSOM_AND_ROT;the rate of products with blossom and rot;numeric;[0,32];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;SUNBURNED;the rate of sunburned products;numeric;[0,12.7];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;CLICK_BEETLE;the rate of products with click beetle damages;numeric;[0,56.4];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;TIP_BURN;the rate of products with tip burn damages;numeric;[0,55];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;VIRUS;the rate of products with virus damages;numeric;[0,12.8];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;RODENT_BIRD;the rate of products with rodent or bird damages;numeric;[0,10.8];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;LEAF_MINER;the rate of products with leaf miner damages;numeric;[0,23.2];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;CORKY_MARK;the rate of products with corky marks;numeric;[0,6.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;ROTTEN;the rate of rotten products;numeric;[0,10.7];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;CATERPILLAR;the rate of products with caterpillar damages;numeric;[0,31];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;DISCOLORED;the rate of discolored products;numeric;[0,11.4];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;RHIZOCTONIA;the rate of products with rhizoctonia damages;numeric;[0,30];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BOTRYTIS;the rate of products with botrytis damages;numeric;[0,37.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;POWDERY_MILDEW;the rate of products with powdery mildew damages;numeric;[0,30.3];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;NECROSED;the rate of necrosed products;numeric;[0,26.9];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;OVER_RIPPED;the rate of over ripped products;numeric;[0,15.1];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;BROKEN;the rate of broken products;numeric;[0,8.6];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;SCLEROTINIA;the rate of products with sclerotinia damages;numeric;[0,15];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;CRACKED;the rate of cracked products;numeric;[0,6.8];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;SPIDERMITE;the rate of products with spider mite damages;numeric;[0,7.1];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;SOOTY_MOLD;the rate of products with sooty mold;numeric;[0,2.6];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;OTHER;the rate of products with other visual defects;numeric;[0,0.5];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;MILDEW;the rate of products with mildew damages;numeric;[0,2.1];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+07_Synthetized_yield_economic_benefit_and_defect_incidence_synthetized;OFF_TYPE;the rate of off-type products;numeric;[0,1.7];% (no.m-²: no.m-²);Measured // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;08_Sweet_pepper_pests_and_beneficials;this sheet includes raw data on dynamics of pests and beneficials on sweet pepper across the two cropping cycles.;na;na;na;na
+08_Sweet_pepper_pests_and_beneficials;DATE;the date of observation;date;[02/04/2021,16/09/2022];DD/MM/YYYY;Recorded
+08_Sweet_pepper_pests_and_beneficials;YEAR;the year of observation;numeric, integer;2021|2022;YYYY;Recorded
+08_Sweet_pepper_pests_and_beneficials;WEEK;the week number of observation;numeric, integer;[13,37];unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;DAP;the number of days after planting at the end of which the leaf was observed;numeric, integer;[9,178];days;Calculated (=DATE- planting date)
+08_Sweet_pepper_pests_and_beneficials;BLOCK;the block in which the leaf was observed;text;I|II|III;unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;TREATMENT;the treatment in which the leaf was observed;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;ROW;the row in which the leaf was observed;text;A|B|C|D;unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;PLANT_ID;the unique identifier of the plant bearing the observed leaf;text;"""year""_""block""_""row""_""plant number on the row""";unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;LEAF_POSTION;the position in the plant of the leaf observed ;text;top|bottom;unitless;Recorded
+08_Sweet_pepper_pests_and_beneficials;APHID;the number of aphids (parazited and unparazited) per leaf of sweet pepper ;numeric, integer;[0,924];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;APHID_PARASITISM_RATE;the parasitism rate of aphids on the leaf of sweet pepper;numeric;[0,100];% (no.leaf-1 : no.leaf-1);Calculated (=no. parazited aphids / APHID) // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;APHIDOLETES;the number of Aphidoletes aphidimyza (larvae) per leaf of sweet pepper ;numeric, integer;[0,40];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;LADYBIRD;the number of  ladybirds (larvae and adult) per leaf of sweet pepper;numeric, integer;[0,6];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;LACEWING;the number of lacewings (egg, larvae and adult) per leaf of sweet pepper ;numeric, integer;[0,4];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;HOVERFLY;the number of  hover flies (larvae) per leaf of sweet pepper ;numeric, integer;[0,2];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;SPIDERMITE;the number of spidermites per leaf of sweet pepper ;numeric, integer;[0,350];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;PHYTOSEIULUS;the number of Phytoseiulus persimilis per leaf of sweet pepper ;numeric, integer;[0,12];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;O_PHYTOSEIIDAE;the number of other Phytoseidae than P. persimilis per leaf of sweet pepper ;numeric, integer;[0,25];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;FELTIELLA;the number of Feltiella acarisuga (larvae) per leaf of sweet pepper ;numeric, integer;[0,3];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;WHITEFLY_A;the number of whiteflies (adult) per leaf of sweet pepper ;numeric, integer;[0,8];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;WHITEFLY_L;the number of whiteflies (larvae at the L4 stage, parazited and unparazited) per leaf of sweet pepper ;numeric, integer;[0,13];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;WHITEFLY_L_PARASITISM_RATE;the parasitism rate of whitefly larvae (stage L4 ) per leaf on sweet pepper;numeric;[0,100];% (no.leaf-1 : no.leaf-1);Calculated (=no. parazited whiteflies larvae/ WHITEFLY_L)  // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;THRIPS;the number of thrips (larvae and adult) per leaf of sweet pepper ;numeric, integer;[0,8];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;LEAFMINER;the number of leaf miners (larvae) per leaf of sweet pepper ;numeric, integer;[0,6];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;LEAFHOPPER;the number of leafhoppers (larvae and adult) per leaf of sweet pepper ;numeric, integer;[0,3];no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+08_Sweet_pepper_pests_and_beneficials;POWDERY_MILDEW;the presence of powdery mildew on the leaf of sweet pepper;numeric, integer;0|1;no.leaf-1;Observed // AGRONOMIC SUBPLOT //
+09_Sweet_pepper_root_necrosis;09_Sweet_pepper_root_necrosis;this sheet includes raw data on the health status of sweet pepper root systems at crop uprooting;na;na;na;na
+09_Sweet_pepper_root_necrosis;DATE;the date on which the root system was observed;date;28/09/2021|01/10/2021|27/09/2022;DD/MM/YYYY;Recorded
+09_Sweet_pepper_root_necrosis;YEAR;the year on which the root system was observed;numeric, integer;2021|2022;YYYY;Recorded
+09_Sweet_pepper_root_necrosis;WEEK;the week number on which the root system was observed;numeric, integer;39;unitless;Recorded
+09_Sweet_pepper_root_necrosis;DAP;the number of days after planting at the end of which the root system was observed;numeric, integer;188|189|191;days;Calculated (=DATE- planting date)
+09_Sweet_pepper_root_necrosis;BLOCK;the block in which the root system was observed;text;I|II|III;unitless;Recorded
+09_Sweet_pepper_root_necrosis;TREATMENT;the treatment in which the root system was observed;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+09_Sweet_pepper_root_necrosis;ROW;the row in which the root system was observed;text;A|B|C|D;unitless;Recorded
+09_Sweet_pepper_root_necrosis;PLANT_ID;the unique identifier of the plant bearing the observed root system;text;"""year""_""block""_""row""_""plant number on the row""";unitless;Recorded
+09_Sweet_pepper_root_necrosis;RNI;the root necrosis index affected to the root system;numeric, integer;[1,10];unitless;Scored on a scale of 0 to 10 adapted from (Zeck.,1971) // AGRONOMIC SUBPLOT //
+09_Sweet_pepper_root_necrosis;P_LYCOPERSICI;the presence of visually  identifiable symptoms of Pyrenochaeta lycopersici (corky root) on the root system;numeric;0|1;unitless;Observed // AGRONOMIC SUBPLOT //
+09_Sweet_pepper_root_necrosis;A_TUMEFACIENS;the presence of visually identifiable symptoms of Agrobacterium tumefaciens (crown gall) on the root system;numeric;0|1;unitless;Observed // AGRONOMIC SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;10_AMF_colonization_rates_of_sweet_pepper_roots;this sheet includes raw data on the monitoring of the arbuscular mycorrhizal fungi (AMF) colonization rates of sweet pepper roots.;na;na;na;na
+10_AMF_colonization_rates_of_sweet_pepper_roots;DATE;the date on which the roots were sampled;date;[07/05/2021,26/09/2022];DD/MM/YYYY;Recorded
+10_AMF_colonization_rates_of_sweet_pepper_roots;YEAR;the year on which the roots were sampled;numeric, integer;2021|2022;YYYY;Recorded
+10_AMF_colonization_rates_of_sweet_pepper_roots;WEEK;the week number on which the roots were sampled;numeric, integer;[18,39];unitless;Recorded
+10_AMF_colonization_rates_of_sweet_pepper_roots;DAP;the number of days after planting at the end of which the roots were sampled;numeric, integer;[44,191];days;Calculated (=DATE- planting date)
+10_AMF_colonization_rates_of_sweet_pepper_roots;BLOCK;the block in which the roots were sampled;text;I|II|III;unitless;Recorded
+10_AMF_colonization_rates_of_sweet_pepper_roots;TREATMENT;the treatment in which the roots were sampled;text;basil|control|french_bean|lettuce|onion|parsley;unitless;Recorded
+10_AMF_colonization_rates_of_sweet_pepper_roots;F;the mycorrhization frequency in roots;numeric;[11,100];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;M;the intensity of the mycorrhizal colonization in the total root system;numeric;[0,54];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;m;the intensity of the mycorrhizal colonisation in the mycorrhized root fragments ;numeric;[1,54];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;a;the arbuscule abundance in mycorrhized root fragments ;numeric;[0,100];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;A;the arbuscule abundance in the total root system ;numeric;[0,47];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;v;the vesicule abundance in mycorrhized root fragments ;numeric;[0,21];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+10_AMF_colonization_rates_of_sweet_pepper_roots;V;the vesicular abundance in the root system ;numeric;[0,7];%;Calculated (Trouvelot et al., 1986 and MYCOCALC software) after coloration (Vierheilig et al., 1998) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;11_AMF_diversity_in_sweet_pepper_roots;this sheet includes raw data on the genetic diversity of AMF in sweet pepper roots.;na;na;na;na
+11_AMF_diversity_in_sweet_pepper_roots;ASV;the identifier of the amplicon sequence variant;text;ASV_1|ASV_2|…|ASV_33;unitless;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;FRENCH_BEAN_2021;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment French_bean in 2021;numeric, integer;[0,28551];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;PARSLEY_2021;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Parsley in 2021;numeric, integer;[0,27875];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;CONTROL_2021;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Control in 2021;numeric, integer;[0,35708];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;ONION_2021;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Onion in 2021;numeric, integer;[0,39839];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;CONTROL_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Control in 2022;numeric, integer;[0,19935];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;BASIL_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Basil in 2022;numeric, integer;[0,22426];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;FRENCH_BEAN_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment French_bean in 2022;numeric, integer;[0,18564];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;ONION_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Onion in 2022;numeric, integer;[0,18963];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;PARSLEY_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Parsley in 2022;numeric, integer;[0,28531];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;LETTUCE_2022;the number of sequences obtained for each ASV in sweet pepper roots sampled in the treatment Lettuce in 2022;numeric, integer;[0,20999];no. sequences;Recorded
+11_AMF_diversity_in_sweet_pepper_roots;CLASS;the class assigned to the ASV;text;Glomeromycetes|Paraglomeromycetes;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;ORDER;the order assigned to the ASV;text;Glomerales|Paraglomerales;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;FAMILY;the family assigned to the ASV;text;Glomeraceae|Paraglomeraceae|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;GENUS;the genus assigned to the ASV;text;Glomus|Paraglomus|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;SPECIES;the species assigned to the ASV;text;Paraglomus_Torrecillas14_P3|Glomus_sp.|Glomus_Glomus_15|Paraglomus_sp.|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;VT;the virtual taxa assigned to the ASV;text;FJ867638|HF559351|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;ROOT_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;KINGDOM_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;PHYLA_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;CLASS_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;ORDER_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;FAMILY_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;GENUS_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;SPECIES_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;VT_IDTAXA;the percentage of similarity with the reference sequence of the taxonomic group;text [numeric];na;unitless [%];According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;GENUS_100;the genus of species which are exactly identical to the species referenced in the MaarjAM  database;text;Glomus|Paraglomus|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;SPECIES_100;the species which are exactly identical to the species referenced in the MaarjAM  database;text;acnaGlo2/Alguacil14b_Glo8/Glomus_1/NF10/sp.|Alguacil14a_Glo6/Alguacil14a_Glo7/Alguacil15_Glo8/Glo_G2a/Glo_G2b/Glo_G4/Glo18/Goomaral13b_Glo_10/Kohout14_A-9/Sanchez-Castro12b_GLO12/sp./Torrecillas12b_Glo_G18/Torrecillas14_G1/Torrecillas14_G12/Varela-Cervero15_BG9|sp./Yamato09_A1|mosseae/sp.|Glom_1B.1/Schechter08_Glo6/sp./Torrecillas12b_Glo_G19|Glomus_15|Torrecillas_13_Glo_G1/Torrecillas_13_Glo_G2|acnaGlo8/Alguacil11d_Glo_G13/Alguacil14b_Glo14/Chen14_DL-Glo15/Cotton15_MOTU10/Glo_G6/Glo1/Glo1A/Glo1B/Kottke08-19/LES12/Liu2012a_GA-2/Lopez-Garcia14_Glo067/Mao14_Fun4/MO-G11/mosseae/NES07/Schechter08_Glo9/sp/sp./sp._Att109-25/Torrecillas_13_Fu2/Torrecillas_13_Fu3/tp1/Turrini16_Fun3/Zheng16_OTU51|Glo83/sp.|Alguacil11d_Pa1/Alguacil11d_Pa3/Alguacil14b_Para1/Alguacil14b_Para2/Lopez-Garcia13_Par281/Paraglomus1/sp./Turrini16_Par|Glo_G1/irregularis/sp.|Mao14_Fun4|na;unitless;According to the MaarjAM  database (Öpik et al. 2010) // DESTRUCTIVE SUBPLOT //
+11_AMF_diversity_in_sweet_pepper_roots;SEQUENCE_REF;the reference sequence of the ASV;text;na;unitless;// DESTRUCTIVE SUBPLOT //

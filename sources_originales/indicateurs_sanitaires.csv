@@ -1,0 +1,5 @@
+code_indicateur;libelle_indicateur;organe;type_mesure
+POWDERY_MILDEW;Présence d’oïdium sur la feuille;FEUILLE;PRESENCE
+RNI;Indice de nécrose racinaire;RACINE;INDICE
+P_LYCOPERSICI;Symptômes visuels de racine liégeuse;RACINE;PRESENCE
+A_TUMEFACIENS;Symptômes visuels de galle du collet;RACINE;PRESENCE

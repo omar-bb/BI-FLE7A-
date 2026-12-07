@@ -1,0 +1,4 @@
+variable;coef_standardise;lecture
+REC3;0.4;3 dernieres recoltes (t/ha)
+RUN;-0.93;derniere recolte x duree restante
+DAP;-5.5;age de la culture (DAP)
